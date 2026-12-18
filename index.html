@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collins Vocabulary for PTE - Complete Course</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f3f5fa;
+  color:#202638;
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9
+}
+header{
+  background:#172554;
+  color:white;
+  padding:25px 15px;
+  text-align:center
+}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#dbeafe}
+.container{max-width:1100px;margin:auto;padding:15px}
+.panel{
+  background:white;
+  border-radius:14px;
+  padding:16px;
+  margin:15px 0;
+  box-shadow:0 3px 12px #0000000c
+}
+input,button,select{
+  font-family:inherit;
+  font-size:15px;
+  border-radius:9px;
+  padding:11px;
+  border:1px solid #d5dbea
+}
+input{width:100%;margin-bottom:10px}
+button{
+  cursor:pointer;
+  border:0;
+  background:#2563eb;
+  color:white;
+  margin:4px
+}
+button:hover{opacity:.88}
+button.secondary{background:#475569}
+button.green{background:#15803d}
+button.orange{background:#c2410c}
+.unit-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:9px
+}
+.unit-btn{
+  background:#e8efff;
+  color:#1e3a8a;
+  border:1px solid #cbd9ff;
+  text-align:right;
+  padding:10px;
+  min-height:58px
+}
+.unit-btn.active{background:#1d4ed8;color:white}
+.word-card{
+  background:#fff;
+  border:1px solid #e1e6ef;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0
+}
+.word-heading{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  direction:ltr
+}
+.pronunciation-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  margin:0;
+  border-radius:50%;
+  background:#e8efff;
+  color:#1d4ed8;
+  border:1px solid #cbd9ff;
+  font-size:19px;
+  cursor:pointer
+}
+.pronunciation-btn:hover{background:#dbeafe}
+.pronunciation-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.word-title{
+  direction:ltr;
+  text-align:left;
+  font-size:21px;
+  font-weight:bold;
+  color:#1d4ed8
+}
+.spelling-input{
+  display:block;
+  max-width:420px;
+  direction:ltr;
+  text-align:left;
+  margin:10px 0 12px
+}
+.spelling-input.correct{background:#dcfce7;border:2px solid #16a34a}
+.spelling-input.incorrect{background:#fee2e2;border:2px solid #dc2626}
+.spelling-input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.pron{
+  direction:ltr;
+  text-align:left;
+  color:#64748b;
+  font-size:14px
+}
+
+.meaning{font-weight:bold;color:#166534}
+.label{font-weight:bold;color:#475569}
+.example{
+  direction:ltr;
+  text-align:left;
+  background:#f1f5f9;
+  padding:9px;
+  border-radius:8px;
+  margin-top:8px
+}
+.translation{direction:rtl;text-align:right;color:#475569;font-size:14px;margin:4px 0 10px}
+.learned{
+  background:#eff6ff;
+  border-color:#93c5fd
+}
+.word-status{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.word-status button{font-size:13px;padding:8px 10px;margin:0}
+.word-status .active{outline:3px solid #93c5fd;outline-offset:1px}
+.status-learned{background:#2563eb}
+.status-practice{background:#f97316}
+#wordsTab.active,#practiceTab.active,#countriesTab.active{background:#1d4ed8;color:white}
+.small{font-size:13px;color:#64748b}
+.progress-bg{
+  background:#e2e8f0;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden
+}
+.progress-bar{
+  background:#16a34a;
+  height:100%;
+  width:0
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:right;
+  margin:8px 0;
+  background:#f1f5f9;
+  color:#172554;
+  border:1px solid #cbd5e1
+}
+.quiz-option.correct{background:#dcfce7;border-color:#16a34a}
+.quiz-option.wrong{background:#fee2e2;border-color:#dc2626}
+#quizArea{display:none}
+#result{font-size:19px;font-weight:bold;margin:15px 0}
+footer{text-align:center;padding:25px;color:#64748b}
+.hidden{display:none}
+@media(max-width:600px){
+  header h1{font-size:19px}
+  .container{padding:9px}
+  .word-title{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Collins Vocabulary for PTE</h1>
+  <p>مجموعه آموزشی واژگان PTE | دسته‌بندی موضوعی بر اساس معنا</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+  <h3>جست‌وجوی لغت</h3>
+  <input id="search" type="text" placeholder="کلمه انگلیسی یا معنی فارسی را بنویسید..." oninput="renderWords()">
+  <div class="small">می‌توانید با کلمه انگلیسی یا معنی فارسی جست‌وجو کنید.</div>
+</div>
+
+<div class="panel">
+  <h3>پیشرفت کلی شما</h3>
+  <div id="progressText">۰ لغت از کل مجموعه یاد گرفته شده</div>
+  <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="word-status" style="margin-top:12px">
+    <button type="button" class="green" onclick="saveProgressNow()">ذخیره پیشرفت</button>
+    <button type="button" class="secondary" onclick="exportBackup()">دانلود پشتیبان</button>
+    <button type="button" onclick="triggerImportBackup()">بازیابی پشتیبان</button>
+    <input id="backupFileInput" type="file" accept="application/json,.json" onchange="importBackup(event)" style="display:none">
+  </div>
+  <div id="backupStatus" class="small" style="margin-top:6px"></div>
+  <div id="cloudStatus" class="small" role="status" style="margin-top:6px"></div>
+</div>
+
+<div class="panel">
+  <button id="wordsTab" onclick="showTab('words')">واژگان</button>
+  <button id="practiceTab" class="orange" onclick="showTab('practice')">نیاز به تمرین دارم</button>
+  <button id="countriesTab" class="secondary" onclick="showTab('countries')">تلفظ کشورها</button>
+</div>
+<div class="panel hidden" id="practicePanel">
+  <h3>فهرست کلماتِ نیازمند تمرین</h3>
+  <p class="small">کلماتی که دکمه «نیاز به تمرین دارم» را برایشان زده‌اید، اینجا و به تفکیک دسته‌بندی موضوعی نمایش داده می‌شوند.</p>
+  <div id="practiceSummary" class="small"></div>
+  <div id="practiceList"></div>
+</div>
+<div class="panel hidden" id="countriesPanel">
+  <h3>تلفظ کشورها (دسته‌بندی قاره‌ای به ترتیب از بزرگ‌ترین تا کوچک‌ترین کشور)</h3>
+  <p class="small">کشورها بر اساس قاره دسته‌بندی و در هر قاره از بزرگ‌ترین و کلیدی‌ترین کشورها تا کوچک‌ترین کشورها مرتب شده‌اند. برای شنیدن تلفظ آمریکایی روی دکمه بلندگو بزنید.</p>
+  <div class="unit-grid" id="regionButtons" style="margin-bottom:12px"></div>
+  <input id="countrySearch" type="text" placeholder="جست‌وجوی نام کشور به انگلیسی یا فارسی..." oninput="renderCountries()">
+  <div id="countrySummary" class="small" style="margin-bottom:10px"></div>
+  <div id="countriesList"></div>
+</div>
+<div id="wordsView">
+
+<div class="panel">
+  <h3>انتخاب یونیت</h3>
+  <div class="unit-grid" id="unitList"></div>
+</div>
+
+<div class="panel">
+  <h3 id="unitTitle">یونیت ۱</h3>
+  <p id="unitDescription"></p>
+  <div id="wordList"></div>
+  <button onclick="startQuiz()">شروع آزمون این یونیت</button>
+  <button class="secondary" onclick="showAllWords()">نمایش همه لغات</button>
+</div>
+
+<div class="panel">
+  <h3>آزمون ترکیبی</h3>
+  <p>از واژگان تمام دسته‌ها سؤال پرسیده می‌شود.</p>
+  <button class="orange" onclick="startMixedQuiz()">شروع آزمون ترکیبی</button>
+</div>
+
+<div class="panel" id="quizArea">
+  <h3 id="quizTitle">آزمون</h3>
+  <div id="questionNumber"></div>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div id="feedback"></div>
+  <button id="nextBtn" onclick="nextQuestion()" class="hidden">سؤال بعدی</button>
+  <div id="result"></div>
+  <button onclick="closeQuiz()" class="secondary">بستن آزمون</button>
+</div>
+</div>
+
+</div>
+
+<footer>
+  PTE Vocabulary Learning App
+</footer>
+
+<script>
+window.PTE_CLOUD_CONFIG = {
+  url: "https://tztproaojwvldbwjkykx.supabase.co",
+  anonKey: "sb_publishable_jyyM7wLCIsccjEZ99jgFFA_oiDdgO_n"
+};
+
+</script>
+<script>
+window.PTE_FA_TRANSLATIONS = {
+  "symptom|common symptom":["علامت شایع بیماری","سرفه یکی از علائم شایع سرماخوردگی است."],
+  "diagnosis|accurate diagnosis":["تشخیص دقیق","تشخیص زودهنگام می‌تواند درمان را بهبود دهد."],
+  "treatment|medical treatment":["درمان پزشکی","بیمار به درمان بیشتری نیاز دارد."],
+  "infection|bacterial infection":["عفونت باکتریایی","عفونت به‌سرعت گسترش یافت."],
+  "recovery|complete recovery":["بهبودی کامل","او به‌سرعت بهبود یافت."],
+  "addiction|drug addiction":["اعتیاد به مواد مخدر","اعتیاد می‌تواند بر تمام اعضای خانواده تأثیر بگذارد."],
+  "suffer|suffer from stress":["از استرس رنج بردن","بسیاری از مردم از کمردرد رنج می‌برند."],
+  "prescribe|prescribe medication":["دارو تجویز کردن","پزشک داروی متفاوتی تجویز کرد."],
+  "chronic|chronic condition":["عارضهٔ مزمن","او یک مشکل مزمن سلامتی دارد."],
+  "med|take medication":["دارو مصرف کردن","او باید دارویش را مصرف کند."],
+  "hurts|it hurts":["درد می‌کند","وقتی مردم نادیده‌ات می‌گیرند، ناراحت‌کننده است."],
+  "wear glasses|need to wear glasses":["نیاز به عینک زدن داشتن","وقتی مطالعه می‌کنم عینک می‌زنم."],
+  "bandage|apply a bandage":["باندپیچی کردن","پرستار دور بازوی او باند پیچید."],
+  "cream|apply cream":["کرم مالیدن","کرم را روی ناحیهٔ آسیب‌دیده بمالید."],
+  "capsule|take a capsule":["کپسول مصرف کردن","یک کپسول را با آب بخورید."],
+  "tablet|take a tablet":["قرص مصرف کردن","او برای سردردش یک قرص خورد."],
+  "plaster|put on a plaster":["چسب زخم گذاشتن","او روی بریدگی کوچک چسب زخم گذاشت."],
+  "syrup|cough syrup":["شربت سرفه","پزشک مقداری شربت سرفه پیشنهاد کرد."],
+  "cuff|blood pressure cuff":["بازوبند فشارسنج","پرستار بازوبند را دور بازوی او بست."],
+  "jab|get a jab":["واکسن زدن (غیررسمی)","بسیاری از مردم هر سال واکسن آنفلوآنزا می‌زنند."],
+  "stethoscope|use a stethoscope":["از گوشی پزشکی استفاده کردن","پزشک با گوشی پزشکی به صدای قفسهٔ سینهٔ او گوش داد."],
+  "syringe|disposable syringe":["سرنگ یک‌بارمصرف","دارو با استفاده از سرنگ تزریق شد."],
+  "thermometer|digital thermometer":["دماسنج دیجیتال","برای بررسی دمای بدنتان از دماسنج استفاده کنید."],
+  "inhaler|use an inhaler":["از اسپری تنفسی استفاده کردن","او هنگام دشواری در تنفس از اسپری استفاده می‌کند."],
+  "fatality|road fatalities":["مرگ‌ومیرهای جاده‌ای","تعداد مرگ‌ومیرهای جاده‌ای کاهش یافته است."],
+  "fall|fall down":["زمین خوردن","ممکن است سالمندان راحت‌تر زمین بخورند."],
+  "injury|serious injury":["جراحت جدی","او دچار جراحت جدی شد."],
+  "burn|a minor burn":["سوختگی جزئی","آن کودک دچار سوختگی جزئی شد."],
+  "get burnt|get badly burnt":["شدیداً دچار سوختگی شدن","ممکن است با اشیای داغ بسوزید."],
+  "scalded|be scalded by hot water":["با آب داغ سوختن","آن کودک با آب داغ سوخت."],
+  "first aid kit|keep a first aid kit":["جعبهٔ کمک‌های اولیه نگه داشتن","هر مدرسه‌ای باید جعبهٔ کمک‌های اولیه داشته باشد."],
+  "disability|physical disability":["ناتوانی جسمی","افراد دارای معلولیت باید از فرصت‌های برابر برخوردار باشند."],
+  "appetizing|look appetizing":["اشتهاآور به نظر رسیدن","غذاهای آبی‌رنگ اغلب در مقایسه با غذاهای دیگر کمتر اشتها‌آور به نظر می‌رسند."],
+  "avoid|avoid something":["از چیزی اجتناب کردن","انسان‌ها یاد گرفتند از غذایی که فاسد یا ناسالم به نظر می‌رسید دوری کنند."],
+  "toxic|toxic substances":["مواد سمی","مردم از خوردن گیاهانی که ممکن است سمی یا مضر باشند پرهیز می‌کنند."],
+  "spoiled|spoiled food":["غذای فاسد","پژوهشگران می‌گویند غذای فاسد اغلب رنگ‌های تیره یا غیرعادی دارد."],
+  "dyed|dyed blue":["به رنگ آبی درآمده","به شرکت‌کنندگان غذایی داده شد که با رنگ آبی رنگ شده بود."],
+  "served|be served to":["به کسی سرو یا ارائه شدن","وقتی غذای رنگ‌شده با آبی به آزمودنی‌ها داده شد، اشتهایشان کاهش یافت."],
+  "keep fit|try to keep fit":["تلاش برای حفظ آمادگی جسمانی","ورزش منظم کمک می‌کند آمادگی جسمانی‌ام را حفظ کنم."],
+  "keep in shape|stay in shape":["روی فرم ماندن","شنا و آهسته‌دویدن به حفظ تناسب اندام کمک می‌کند."],
+  "jogging|go jogging":["آهسته دویدن","من از آهسته دویدن در پارک در صبح لذت می‌برم."],
+  "work out|work out regularly":["به‌طور منظم ورزش کردن","او سه بار در هفته ورزش می‌کند."],
+  "exhausting|exhausting training":["تمرین طاقت‌فرسا","آن مسابقه از نظر جسمی بسیار خسته‌کننده بود."],
+  "dye|dye food":["غذا را رنگ کردن","تولیدکنندگان غذا گاهی محصولات را رنگ می‌کنند تا درخشان‌تر به نظر برسند."],
+  "sibling|younger sibling":["خواهر یا برادر کوچک‌تر","من دو خواهر یا برادر کوچک‌تر دارم."],
+  "get on with|get on well with someone":["با کسی رابطهٔ خوبی داشتن","من با همکارانم رابطهٔ خوبی دارم."],
+  "don't get on|don't get on with someone":["با هم کنار نیامدن","آن‌ها با یکدیگر کنار نمی‌آیند."],
+  "look up to|look up to someone":["کسی را تحسین کردن و الگو دانستن","من خواهر بزرگ‌ترم را تحسین می‌کنم."],
+  "be in touch with|keep in touch with someone":["با کسی در تماس بودن","من هنوز با دوستانم در تماس هستم."],
+  "fall out with|fall out with a friend":["با دوستی قهر کردن","نمی‌خواهم با او قهر کنم."],
+  "fell out|fell out with someone":["با کسی قهر کردند","آن‌ها سال گذشته با هم قهر کردند."],
+  "falls out|falls out with someone":["با کسی قهر می‌کند","او گاهی با برادرش قهر می‌کند."],
+  "grow apart from|grow apart from a friend":["به‌تدریج از دوستی دور شدن","دوستان قدیمی ممکن است به‌تدریج از هم دور شوند."],
+  "take after|take after your mother":["از نظر رفتار یا ظاهر به کسی رفتن","من به پدرم رفته‌ام."],
+  "grow up together|grow up together":["با هم بزرگ شدن","ما با هم بزرگ شدیم."],
+  "grow up with|grow up with siblings":["در کنار خواهر و برادر بزرگ شدن","او با دو برادر بزرگ شد."],
+  "grew|grew up":["بزرگ شد","او در شهری کوچک بزرگ شد."],
+  "close to|be close to someone":["با کسی صمیمی بودن","من با پسرخاله‌ام صمیمی هستم."],
+  "cheater|a dishonest cheater":["فرد متقلب و نادرستکار","هیچ‌کس آدم متقلب را دوست ندارد."],
+  "cousin|a close cousin":["یکی از خویشاوندان نزدیک","پسرخاله‌ام در لندن زندگی می‌کند."],
+  "still|still keep in touch":["هنوز در تماس بودن","ما هنوز با هم در تماس هستیم."],
+  "friend|a close friend":["دوست صمیمی","او بهترین دوست من است."],
+  "mate|a good mate":["رفیق خوب","او یکی از رفقای قدیمی من است."],
+  "flatmate|share with a flatmate":["با هم‌خانه شریک بودن","هم‌خانه‌ام مرتب است."],
+  "sister-in-law|my sister-in-law":["خواهرشوهر / خواهرزن / زن‌برادر من","زن‌برادرم پزشک است."],
+  "brother-in-law|my brother-in-law":["برادرشوهر / برادرزن / شوهرخواهر من","شوهرخواهرم همین نزدیکی کار می‌کند."],
+  "husband|her husband":["شوهر او","شوهرش دورکاری می‌کند."],
+  "partner|life partner":["همسر یا شریک زندگی","همسرم از برنامه‌هایم حمایت می‌کند."],
+  "acquaintance|a casual acquaintance":["یک آشنای معمولی","او آشنای من است، نه دوست صمیمی‌ام."],
+  "stranger|a complete stranger":["یک غریبهٔ کامل","اطلاعات شخصی‌تان را با غریبه‌ها در میان نگذارید."],
+  "aunt|my aunt":["عمه یا خالهٔ من","عمه‌ام نزدیک ما زندگی می‌کند."],
+  "great-aunt|my great-aunt":["عمه‌بزرگ یا خاله‌بزرگ من","عمه‌بزرگم بیش از هشتاد سال دارد."],
+  "half-sister|older half-sister":["خواهر ناتنی بزرگ‌تر (با یک والد مشترک)","او یک خواهر ناتنی بزرگ‌تر دارد."],
+  "half-brother|younger half-brother":["برادر ناتنی کوچک‌تر (با یک والد مشترک)","برادر ناتنی‌ام در خارج از کشور زندگی می‌کند."],
+  "stepsister|my stepsister":["خواهر ناتنی از ازدواج مجدد والدین","من با خواهر ناتنی‌ام رابطهٔ خوبی دارم."],
+  "stepbrother|my stepbrother":["برادر ناتنی از ازدواج مجدد والدین","برادر ناتنی‌ام هم‌سن من است."],
+  "adulthood|reach adulthood":["به بزرگسالی رسیدن","افراد در بزرگسالی مستقل‌تر می‌شوند."],
+  "lifelong|lifelong friend":["دوست مادام‌العمر","آن‌ها دوستی دیرینه‌ای دارند."],
+  "non-identical|non-identical twins":["دوقلوهای غیرهمسان","دوقلوهای غیرهمسان ممکن است ظاهر متفاوتی داشته باشند."],
+  "older|older brother":["برادر بزرگ‌تر","برادر بزرگ‌ترم ازدواج کرده است."],
+  "widow|a young widow":["زن بیوهٔ جوان","آن زن بیوه با دخترش زندگی می‌کند."],
+  "widower|a recent widower":["مردی که به‌تازگی همسرش را از دست داده","مردی که همسرش را از دست داده بود از خانواده‌اش حمایت دریافت کرد."],
+  "spouse|a spouse's name":["نام همسر","می‌توانید همسرتان را به مراسم بیاورید."],
+  "divorced|get divorced":["طلاق گرفتن","آن‌ها سال گذشته طلاق گرفتند."],
+  "other half|my other half":["نیمهٔ دیگر من؛ همسرم","او همسرش را به من معرفی کرد."],
+  "unmarried|remain unmarried":["مجرد ماندن","او مجرد ماند."],
+  "same-sex|same-sex couples":["زوج‌های هم‌جنس","این مقاله دربارهٔ ازدواج هم‌جنس‌گرایان بحث می‌کند."],
+  "to each other|talk to each other":["با یکدیگر صحبت کردن","آن‌ها به حرف‌های یکدیگر گوش می‌دهند."],
+  "lie|tell a lie":["دروغ گفتن","بهتر است دروغ نگوییم."],
+  "parenting|parenting skills":["مهارت‌های فرزندپروری","فرزندپروری خوب می‌تواند به رشد کودکان کمک کند."],
+  "household|low-income household":["خانوار کم‌درآمد","هر خانوار کمک اولیه دریافت کرد."],
+  "broker|language broker":["واسطهٔ زبانی","کودکانی که واسطهٔ زبانی هستند اغلب به‌جای اعضای خانواده ترجمه یا تفسیر می‌کنند."],
+  "behalf|on behalf of":["از طرفِ؛ به نمایندگی از","نوجوانان اغلب به‌جای اعضای خانواده‌ای که زبان محل را بلد نیستند ترجمه می‌کنند."],
+  "settle|settle into a new country":["در کشور جدید جا افتادن","وقتی کودکان در کشور جدیدی ساکن می‌شوند، اغلب زبان محلی را به‌سرعت یاد می‌گیرند."],
+  "youngster|youngsters and adults":["نوجوانان و بزرگسالان","در نتیجه، نوجوانان در موقعیت‌های گوناگون نقش واسطهٔ زبانی را بر عهده می‌گیرند."],
+  "company|good company":["هم‌نشینی دلپذیر","من از وقت‌گذرانی در جمعی خوب لذت می‌برم."],
+  "miss out|miss out on something":["از چیزی محروم شدن","نمی‌خواهم این سفر را از دست بدهم."],
+  "close contact|close contact with family":["ارتباط نزدیک با خانواده","ارتباط نزدیک با خویشاوندان برایم مهم است."],
+  "grow up|grow up in a city":["در شهر بزرگ شدن","من در محله‌ای شلوغ بزرگ شدم."],
+  "relatives|close relatives":["خویشاوندان نزدیک","ما در تعطیلات به دیدن خویشاوندانمان می‌رویم."],
+  "young adult|young adults":["جوانان بالغ","جوان شدن مسئولیت‌های تازه‌ای به همراه دارد."],
+  "lonely|feel lonely":["احساس تنهایی کردن","دور از خانواده زندگی کردن گاهی می‌تواند احساس تنهایی ایجاد کند."],
+  "caring|a caring person":["فردی دلسوز","او شخصیتی بسیار دلسوز دارد."],
+  "less selfish|become less selfish":["کمتر خودخواه شدن","زندگی در کنار دیگران می‌تواند آدم را کمتر خودخواه کند."],
+  "friendship|close friendship":["دوستی نزدیک","دوستی واقعی به زمان و اعتماد نیاز دارد."],
+  "settled|settled in a place":["در مکانی ساکن‌شده","پس از ساکن شدن در شهری جدید، مردم عادت‌های تازه‌ای پیدا می‌کنند."],
+  "interpret|interpret for family":["برای خانواده ترجمهٔ شفاهی کردن","اعضای جوان‌تر خانواده گاهی برای خویشاوندان مسن‌تر ترجمهٔ شفاهی می‌کنند."],
+  "autonomous|an autonomous person":["فردی مستقل","او فردی مستقل و بااعتمادبه‌نفس است."],
+  "consistent|consistent behaviour":["رفتار باثبات","عملکرد او همیشه باثبات است."],
+  "conventional|conventional ideas":["ایده‌های متعارف","آن‌ها سبک زندگی متعارفی را ترجیح می‌دهند."],
+  "tolerant|tolerant society":["جامعهٔ بردبار","جامعه‌ای بردبار به دیدگاه‌های متفاوت احترام می‌گذارد."],
+  "vulnerable|vulnerable people":["افراد آسیب‌پذیر","کودکان ممکن است به‌ویژه آسیب‌پذیر باشند."],
+  "enthusiastic|enthusiastic supporter":["حامی مشتاق","او حامی مشتاقی است."],
+  "ambitious|an ambitious person":["فردی بلندپرواز","او بلندپرواز است و می‌خواهد مهارت‌هایش را بهبود دهد."],
+  "blunt|a blunt answer":["پاسخی رک و بی‌پرده","او هنگام بیان نظرش ممکن است رک باشد."],
+  "clever|a clever idea":["ایده‌ای هوشمندانه","این راهی هوشمندانه برای حل مسئله بود."],
+  "creative|a creative person":["فردی خلاق","او فردی خلاق است."],
+  "good fun|be good fun":["سرگرم‌کننده بودن","مهمانی خیلی سرگرم‌کننده بود."],
+  "hard-working|a hard-working student":["دانش‌آموزی سخت‌کوش","او دانش‌آموزی سخت‌کوش است."],
+  "impatient|get impatient":["کم‌طاقت شدن","وقتی مجبورم منتظر بمانم کم‌طاقت می‌شوم."],
+  "patient|a patient teacher":["معلمی صبور","معلم ما بسیار صبور است."],
+  "judgmental|a judgmental attitude":["نگرشی قضاوت‌گرانه","سعی کن زود قضاوت نکنی."],
+  "nosy|a nosy neighbour":["همسایه‌ای فضول","همسایه‌مان کمی فضول است."],
+  "open-minded|an open-minded person":["فردی روشن‌فکر و پذیرا","نسبت به ایده‌های تازه پذیرا باش."],
+  "outgoing|an outgoing personality":["شخصیتی اجتماعی و برون‌گرا","او شخصیتی اجتماعی دارد."],
+  "oversensitive|feel oversensitive":["بیش از حد حساس بودن","او ممکن است نسبت به انتقاد بیش از حد حساس باشد."],
+  "sensitive|a sensitive person":["فردی حساس","او به احساسات دیگران توجه دارد."],
+  "reliable|a reliable friend":["دوستی قابل‌اعتماد","او دوست قابل‌اعتمادی است."],
+  "self-assured|a self-assured speaker":["سخنرانی مطمئن‌به‌خود","او بااعتمادبه‌نفس به نظر می‌رسد."],
+  "sociable|a sociable person":["فردی معاشرتی","برادرم بسیار معاشرتی است."],
+  "stingy|a stingy person":["فردی خسیس","او آن‌قدر خسیس است که هدیه نمی‌خرد."],
+  "confident|feel confident":["احساس اعتمادبه‌نفس کردن","وقتی تمرین می‌کنم اعتمادبه‌نفس بیشتری دارم."],
+  "behavior|good behaviour":["رفتار خوب","کودکان از راه مشاهده و رفتار یاد می‌گیرند."],
+  "behave|behave well":["خوب رفتار کردن","لطفاً مؤدبانه رفتار کنید."],
+  "rivalry|strong rivalry":["رقابت شدید","بین دو تیم رقابت شدیدی وجود دارد."],
+  "anxiety|feel anxiety":["احساس اضطراب کردن","امتحان‌ها می‌توانند اضطراب ایجاد کنند."],
+  "feelings|hurt someone's feelings":["احساسات کسی را جریحه‌دار کردن","باید به احساسات دیگران احترام بگذارید."],
+  "feel ignored|feel ignored":["احساس نادیده گرفته شدن","هیچ‌کس نمی‌خواهد احساس کند نادیده گرفته شده است."],
+  "reassured|feel reassured":["احساس اطمینان و آرامش کردن","پزشک به خانوادهٔ نگران اطمینان خاطر داد."],
+  "alarming|alarming rise":["افزایش نگران‌کننده","گزارش از افزایش نگران‌کنندهٔ تصادف‌ها خبر داد."],
+  "attitude|public attitude":["نگرش عمومی","نگرش مردم نسبت به حمایت‌های رفاهی می‌تواند تغییر کند."],
+  "lazy|be considered lazy":["تنبل به شمار رفتن","نباید به افرادی که کمک دریافت می‌کنند برچسب تنبل زد."],
+  "blame|place the blame on":["تقصیر را گردن کسی انداختن","منصفانه نیست که تمام تقصیرها را گردن افراد بیندازیم."],
+  "delighted|be delighted that":["خوشحال بودن از اینکه","برگزارکنندگان خوشحال بودند که جوایز الهام‌بخش پروژه‌های کاربردی شده‌اند."],
+  "encourage|encourage students to":["دانش‌آموزان را تشویق کردن به","این جوایز پژوهشگران جوان را تشویق می‌کند راه‌حل‌های کاربردی ارائه دهند."],
+  "entertaining|an entertaining programme":["برنامه‌ای سرگرم‌کننده","آن فیلم بسیار سرگرم‌کننده بود."],
+  "exhilarating|an exhilarating experience":["تجربه‌ای هیجان‌انگیز","برنده شدن در مسابقه حس هیجان‌انگیزی داشت."],
+  "into|be into something":["به چیزی علاقه‌مند بودن","من واقعاً به ورزش و آمادگی جسمانی علاقه دارم."],
+  "fanatical|fanatical about":["متعصب و بسیار مشتاقِ","او طرفدار دوآتشهٔ فوتبال است."],
+  "not the least bit interested|not the least bit interested":["ذره‌ای علاقه‌مند نبودن","من ذره‌ای به شایعات علاقه‌مند نیستم."],
+  "complain|complain about":["از چیزی شکایت کردن","مردم اغلب از ترافیک شکایت می‌کنند."],
+  "upset|get upset":["ناراحت شدن","او وقتی برنامه‌اش تغییر کرد ناراحت شد."],
+  "refused|refused to do":["از انجام کاری خودداری کرد","او از پذیرفتن پیشنهاد خودداری کرد."],
+  "very secretive|be very secretive":["بسیار رازدار بودن","بعضی‌ها دربارهٔ برنامه‌هایشان بسیار رازدارند."],
+  "opinion|share an opinion":["نظر خود را در میان گذاشتن","هرکسی دربارهٔ این موضوع نظر متفاوتی دارد."],
+  "prefer|prefer to do":["ترجیح دادن کاری را انجام دهد","من ترجیح می‌دهم صبح‌ها کار کنم."],
+  "attention|pay attention":["توجه کردن","لطفاً به جزئیات توجه کنید."],
+  "appreciate|appreciate help":["قدردان کمک بودن","واقعاً از حمایت شما قدردانی می‌کنم."],
+  "thankful for|thankful for":["سپاسگزارِ","من بابت فرصت‌هایی که دارم سپاسگزارم."],
+  "grateful|feel grateful":["احساس قدردانی کردن","من بابت سلامتی خوبم سپاسگزارم."],
+  "client|a regular client":["مشتری ثابت","این شرکت مشتریان بین‌المللی زیادی دارد."],
+  "colleague|a close colleague":["همکار نزدیک","همکارم در پروژه به من کمک کرد."],
+  "employer|a large employer":["کارفرمای بزرگ","کارفرما ساعات کاری انعطاف‌پذیر ارائه می‌دهد."],
+  "employee|full-time employee":["کارمند تمام‌وقت","هر کارمند آموزش دریافت می‌کند."],
+  "afford it|be able to afford it":["توانایی پرداخت هزینه‌اش را داشتن","در حال حاضر توان پرداخت هزینه‌اش را ندارم."],
+  "colleagues|work colleagues":["همکاران","من با همکارانم ناهار می‌خورم."],
+  "coworkers|friendly coworkers":["همکاران خوش‌برخورد","همکارانم کمک‌حال هستند."],
+  "business partner|a trusted business partner":["شریک تجاری مورداعتماد","او شرکت را با یک شریک تجاری راه‌اندازی کرد."],
+  "will|make a will":["وصیت‌نامه تنظیم کردن","او وصیت‌نامه‌ای تنظیم کرد."],
+  "making a will|consider making a will":["به تنظیم وصیت‌نامه فکر کردن","تنظیم وصیت‌نامه می‌تواند خواسته‌هایتان را روشن کند."],
+  "inheritance|receive an inheritance":["ارث دریافت کردن","او از عمه‌اش ارث دریافت کرد."],
+  "estate|family estate":["ملک خانوادگی","ملک میان فرزندان تقسیم شد."],
+  "deceased|the deceased person":["فرد درگذشته","این سند اموال فرد درگذشته را فهرست می‌کند."],
+  "invalidate|invalidate a contract":["قراردادی را باطل کردن","این اشتباه ممکن است توافق‌نامه را باطل کند."],
+  "pass away|pass away peacefully":["با آرامش از دنیا رفتن","پدربزرگش سال گذشته از دنیا رفت."],
+  "payout|insurance payout":["پرداخت بیمه","خانواده مبلغی از بیمه دریافت کرد."],
+  "property|own property":["مالک ملک بودن","آن‌ها ملکی در شهر دارند."],
+  "leave behind|leave behind a legacy":["میراثی از خود به‌جا گذاشتن","او خاطرات ارزشمندی از خود به‌جا گذاشت."],
+  "salary|annual salary":["حقوق سالانه","این شغل حقوق سالانهٔ خوبی دارد."],
+  "prioritization|task prioritization":["اولویت‌بندی کارها","اولویت‌بندی خوب باعث صرفه‌جویی در زمان می‌شود."],
+  "ranking by importance|rank by importance":["بر اساس اهمیت رتبه‌بندی کردن","ما در حال رتبه‌بندی کارها بر اساس اهمیت هستیم."],
+  "increase efficiency|increase work efficiency":["افزایش بهره‌وری کاری","برنامه‌ریزی می‌تواند بهره‌وری را افزایش دهد."],
+  "job interview|have a job interview":["مصاحبهٔ شغلی داشتن","فردا مصاحبهٔ شغلی دارم."],
+  "work late|have to work late":["مجبور بودن تا دیروقت کار کردن","گاهی مجبورم تا دیروقت کار کنم."],
+  "the poor|support the poor":["از فقرا حمایت کردن","هدف این سیاست حمایت از فقراست."],
+  "benefit|social benefits":["مزایای رفاهی","بعضی خانواده‌ها به مزایای رفاهی وابسته‌اند."],
+  "scrounger|label someone a scrounger":["به کسی برچسب مفت‌خور زدن","واژهٔ «مفت‌خور» اغلب با لحنی انتقادی و توهین‌آمیز به کار می‌رود."],
+  "poor|poor families":["خانواده‌های فقیر","خانواده‌های فقیر ممکن است به کمک مالی نیاز داشته باشند."],
+  "wealth|national wealth":["ثروت ملی","ثروت کشور به‌طور برابر توزیع نشده است."],
+  "distributed|be distributed equally":["به‌طور برابر توزیع شدن","منابع باید منصفانه توزیع شوند."],
+  "managed|be managed by":["توسطِ کسی اداره شدن","این خدمات را مقام‌های محلی اداره می‌کنند."],
+  "poor law|the Poor Law":["قانون فقرا","قانون فقرا بر تاریخ رفاه اجتماعی در بریتانیا تأثیر گذاشت."],
+  "needy|needy families":["خانواده‌های نیازمند","مؤسسات خیریه برای خانواده‌های نیازمند غذا فراهم می‌کنند."],
+  "valuable|valuable project":["پروژه‌ای ارزشمند","آن‌ها کاری ارزشمند انجام دادند که از پژوهش پایه فراتر می‌رود."],
+  "lend|lend money":["پول قرض دادن","می‌توانی لحظه‌ای یک خودکار به من قرض بدهی؟"],
+  "borrow|borrow a book":["کتابی را قرض گرفتن","این کتاب را از دوستی قرض گرفتم."],
+  "spend|spend time or money":["وقت یا پول صرف کردن","سعی می‌کنم پول زیادی صرف چیزهای غیرضروری نکنم."],
+  "retired|be retired":["بازنشسته بودن","پدرم حالا بازنشسته است."],
+  "gain|gain experience":["تجربه کسب کردن","کار روی پروژه‌های واقعی به شما کمک می‌کند تجربه کسب کنید."],
+  "opportunities|new opportunities":["فرصت‌های تازه","شهرهای بزرگ فرصت‌های شغلی زیادی فراهم می‌کنند."],
+  "convenience|for convenience":["برای راحتی","خدمات آنلاین راحتی زیادی فراهم می‌کنند."],
+  "participation|active participation":["مشارکت فعال","مشارکت فعال تشویق می‌شود."],
+  "volunteer|volunteer work":["کار داوطلبانه","او آخر هفته‌ها کار داوطلبانه انجام می‌دهد."],
+  "community|local community":["جامعهٔ محلی","این پروژه به جامعهٔ محلی کمک می‌کند."],
+  "event|social event":["رویداد اجتماعی","مدرسه یک رویداد اجتماعی برگزار کرد."],
+  "audience|large audience":["جمعیت زیادی از تماشاگران","سخنران جمعیت زیادی را جذب کرد."],
+  "engage|engage in activities":["در فعالیت‌ها شرکت کردن","جوانان باید در فعالیت‌های ورزشی شرکت کنند."],
+  "contribute|contribute to society":["به جامعه کمک کردن","همه می‌توانند به جامعه کمک کنند."],
+  "attend|attend an event":["در رویدادی شرکت کردن","صدها نفر در این رویداد شرکت کردند."],
+  "voluntary|voluntary activity":["فعالیت داوطلبانه","این خدمات کاملاً داوطلبانه است."],
+  "Red Cross|the Red Cross":["صلیب سرخ","صلیب سرخ هنگام وضعیت‌های اضطراری کمک‌رسانی می‌کند."],
+  "survey|conduct a survey":["نظرسنجی انجام دادن","یک نظرسنجی اخیر نگرانی‌های عمومی را آشکار کرد."],
+  "relying|rely on":["به چیزی متکی بودن","خانواده‌های زیادی به خدمات عمومی متکی هستند."],
+  "revealed|survey revealed":["نظرسنجی آشکار کرد","نظرسنجی مشکل جدی‌ای را آشکار کرد."],
+  "faced|be faced with":["با چیزی روبه‌رو بودن","جوامع بسیاری با انتخاب‌های دشواری روبه‌رو هستند."],
+  "society|modern society":["جامعهٔ مدرن","هر جامعه‌ای چالش‌های خاص خود را دارد."],
+  "care|social care":["مراقبت اجتماعی","سالمندان ممکن است به مراقبت بیشتری نیاز داشته باشند."],
+  "responsibility|take responsibility for":["مسئولیت چیزی را بر عهده گرفتن","دولت مسئولیت دارد از شهروندان محافظت کند."],
+  "state|the welfare state":["دولت رفاه","دولت از افراد آسیب‌پذیر حمایت می‌کند."],
+  "provision|the provision of services":["ارائهٔ خدمات","ارائهٔ خدمات درمانی نگرانی مهمی است."],
+  "concern|a major concern":["نگرانی مهم","سلامت عمومی نگرانی مهمی است."],
+  "involvement|community involvement":["مشارکت جامعه","مشارکت جامعه ضروری است."],
+  "providing|providing support":["حمایت فراهم کردن","این سازمان از خانواده‌ها حمایت می‌کند."],
+  "official|government official":["مقام دولتی","مقام‌ها اطلاعات خانوارهای نیازمند را جمع‌آوری کردند."],
+  "themselves|help themselves":["به خودشان کمک کردن","مردم باید بتوانند از خودشان حمایت کنند."],
+  "political|political decision":["تصمیم سیاسی","رفاه اجتماعی اغلب موضوعی سیاسی است."],
+  "approach|a different approach":["رویکردی متفاوت","کشور به رویکرد متفاوتی نسبت به رفاه اجتماعی نیاز دارد."],
+  "informed by|be informed by evidence":["بر پایهٔ شواهد بودن","سیاست عمومی باید بر پایهٔ شواهد باشد."],
+  "interfere|interfere in":["در چیزی دخالت کردن","دولت نباید بی‌دلیل دخالت کند."],
+  "welfare|welfare system":["نظام رفاه اجتماعی","نظام رفاه اجتماعی از افراد نیازمند حمایت می‌کند."],
+  "church|the local church":["کلیسای محلی","کلیسای محلی به خانواده‌های فقیر کمک کرد."],
+  "charitable|charitable organisation":["سازمان خیریه","یک سازمان خیریه غذا و سرپناه فراهم کرد."],
+  "left well alone|be left well alone":["به حال خود گذاشته شدن","برخی معتقد بودند باید خانواده‌ها را به حال خود گذاشت."],
+  "proactive|take a proactive approach":["رویکردی پیشگیرانه در پیش گرفتن","دولت باید رویکردی پیشگیرانه در قبال سلامت عمومی داشته باشد."],
+  "witnessed|witnessed an event":["شاهد رویدادی بودن","افراد زیادی شاهد جشن بودند."],
+  "took place|the event took place":["رویداد برگزار شد","مسابقه آخر هفتهٔ گذشته برگزار شد."],
+  "putting someone at a disadvantage|put someone at a disadvantage":["کسی را در موقعیت نامساعد قرار دادن","کمبود منابع می‌تواند دانش‌آموزان را در موقعیت نامساعدی قرار دهد."],
+  "cultures|different cultures":["فرهنگ‌های گوناگون","سفر کردن به ما کمک می‌کند فرهنگ‌های گوناگون را درک کنیم."],
+  "recognize|recognize the problem":["مشکل را تشخیص دادن","مهم است که مشکل را زود تشخیص دهیم."],
+  "curriculum|school curriculum":["برنامهٔ درسی مدرسه","برنامهٔ درسی شامل علوم و تاریخ است."],
+  "qualification|professional qualification":["مدرک حرفه‌ای","او مدرک حرفه‌ای دارد."],
+  "assignment|complete an assignment":["تکلیفی را کامل کردن","دانش‌آموزان باید تکلیف را کامل کنند."],
+  "lecture|attend a lecture":["در یک سخنرانی شرکت کردن","من در سخنرانی‌ای دربارهٔ اقتصاد شرکت کردم."],
+  "academic|academic performance":["عملکرد تحصیلی","عملکرد تحصیلی او بهتر شده است."],
+  "compulsory|compulsory subject":["درس اجباری","ریاضی درسی اجباری است."],
+  "optional|optional course":["درس اختیاری","دانش‌آموزان می‌توانند یک درس اختیاری انتخاب کنند."],
+  "enrol|enrol in a course":["در دوره‌ای ثبت‌نام کردن","او در یک دورهٔ زبان انگلیسی ثبت‌نام کرد."],
+  "assess|assess progress":["پیشرفت را ارزیابی کردن","معلمان مرتب پیشرفت دانش‌آموزان را ارزیابی می‌کنند."],
+  "graduate|graduate from university":["از دانشگاه فارغ‌التحصیل شدن","او سال گذشته از دانشگاه فارغ‌التحصیل شد."],
+  "abilities|personal abilities":["توانایی‌های فردی","این شغل به توانایی‌های ارتباطی خوبی نیاز دارد."],
+  "experts|medical experts":["کارشناسان پزشکی","کارشناسان دربارهٔ این مسئله گفت‌وگو کردند."],
+  "definition|clear definition":["تعریفی روشن","می‌توانی تعریف روشنی برایم ارائه کنی؟"],
+  "clue|useful clue":["سرنخی مفید","این تصویر سرنخ مفیدی به ما می‌دهد."],
+  "improve|improve your skills":["مهارت‌هایت را بهبود دادن","تمرین می‌تواند انگلیسی شما را بهتر کند."],
+  "experiences|life experiences":["تجربه‌های زندگی","تجربه‌های ما دیدگاه‌هایمان را شکل می‌دهند."],
+  "material|study material":["منابع درسی","معلم منابع درسی مفیدی به ما داد."],
+  "practice|regular practice":["تمرین منظم","تمرین منظم به پیشرفت شما کمک می‌کند."],
+  "skills|communication skills":["مهارت‌های ارتباطی","مهارت‌های ارتباطی خوب مهم هستند."],
+  "skill|practical skill":["مهارت کاربردی","کمک‌های اولیه مهارت کاربردی مفیدی است."],
+  "specialist|medical specialist":["متخصص پزشکی","شاید لازم باشد به متخصص مراجعه کنید."],
+  "aim|the aim of the research":["هدف پژوهش","هدف پژوهش ما بررسی این بود که جابه‌جایی در سنین پایین چه تأثیری بر کودکان می‌گذارد."],
+  "research|conduct research":["پژوهش انجام دادن","گروه پژوهشی ما طی ده سال اثرات جابه‌جایی خانه را بررسی کرد."],
+  "investigate|investigate whether":["بررسی کردن که آیا","پژوهشگران بررسی کردند که آیا جابه‌جایی خانه به مشکلات رشدی منجر می‌شود یا نه."],
+  "science|environmental science":["علوم محیط‌زیست","مسابقات علمی دانش‌آموزان را تشویق می‌کند مسائل دنیای واقعی را حل کنند."],
+  "competition|national competition":["مسابقهٔ ملی","این مسابقه آثار دانشجویان کارشناسی و تحصیلات تکمیلی را دریافت کرد."],
+  "undergraduate|undergraduate students":["دانشجویان کارشناسی","دانشجویان کارشناسی و تحصیلات تکمیلی هر دو در این رویداد شرکت کردند."],
+  "postgraduate|postgraduate research":["پژوهش تحصیلات تکمیلی","آثار تحصیلات تکمیلی تحلیل عمیق و راه‌حل‌های کاربردی ارائه کردند."],
+  "entry|competition entries":["آثار ارسالی به مسابقه","این مسابقه آثار باکیفیتی از سراسر کشور دریافت کرد."],
+  "award|win an award":["جایزه بردن","این جوایز از پروژه‌های نوآورانه‌ای که مسائل مهم را حل می‌کنند تقدیر می‌کند."],
+  "learnt|learnt a lot":["چیزهای زیادی یاد گرفتن","این هفته عبارت‌های مفید زیادی یاد گرفتم."],
+  "education|higher education":["آموزش عالی","آموزش باکیفیت فرصت‌های زیادی پیش روی آدم می‌گذارد."],
+  "scientific|scientific evidence":["شواهد علمی","این ادعا با پژوهش علمی پشتیبانی می‌شود."],
+  "destination|popular destination":["مقصد گردشگری محبوب","این جزیره مقصد گردشگری محبوبی است."],
+  "journey|long journey":["سفر طولانی","سفر چندین ساعت طول کشید."],
+  "expedition|scientific expedition":["سفر اکتشافی علمی","آن‌ها سفری اکتشافی به کوهستان ترتیب دادند."],
+  "accommodation|cheap accommodation":["اقامتگاه ارزان","اقامتگاهی راحت پیدا کردیم."],
+  "landscape|beautiful landscape":["چشم‌اندازی زیبا","این منطقه چشم‌انداز زیبایی دارد."],
+  "challenging|challenging experience":["تجربه‌ای چالش‌برانگیز","بالا رفتن از کوه چالش‌برانگیز بود."],
+  "remote|remote village":["روستای دورافتاده","آن‌ها از روستایی دورافتاده دیدن کردند."],
+  "explore|explore an area":["منطقه‌ای را گشتن","ما شهر قدیمی را گشتیم."],
+  "encounter|encounter difficulties":["با دشواری‌هایی روبه‌رو شدن","مسافران ممکن است با مشکلات پیش‌بینی‌نشده روبه‌رو شوند."],
+  "venture|venture into the forest":["با جسارت وارد جنگل شدن","آن‌ها با جسارت وارد جنگل شدند."],
+  "population|growing population":["جمعیت رو به افزایش","جمعیت شهر رو به افزایش است."],
+  "suburb|quiet suburb":["حومهٔ آرام شهر","آن‌ها در حومه‌ای آرام زندگی می‌کنند."],
+  "district|business district":["منطقهٔ تجاری","منطقهٔ تجاری بسیار شلوغ است."],
+  "infrastructure|urban infrastructure":["زیرساخت شهری","شهر به زیرساخت بهتری نیاز دارد."],
+  "facility|public facilities":["امکانات عمومی","این منطقه امکانات عمومی بسیار خوبی دارد."],
+  "congested|congested roads":["جاده‌های پرترافیک","جاده‌ها اغلب پرترافیک هستند."],
+  "residential|residential area":["منطقهٔ مسکونی","این یک منطقهٔ مسکونی است."],
+  "urban|urban development":["توسعهٔ شهری","توسعهٔ شهری این منطقه را تغییر داده است."],
+  "commute|commute to work":["برای رفتن به محل کار رفت‌وآمد روزانه کردن","بسیاری از مردم با قطار به محل کار رفت‌وآمد می‌کنند."],
+  "inhabit|inhabit an area":["در منطقه‌ای زندگی کردن","گونه‌های مختلفی در این منطقه زندگی می‌کنند."],
+  "climate|climate change":["تغییرات اقلیمی","تغییرات اقلیمی بر همهٔ قاره‌ها تأثیر می‌گذارد."],
+  "emission|carbon emissions":["انتشار کربن","انتشار کربن باید کاهش یابد."],
+  "drought|severe drought":["خشکسالی شدید","این منطقه از خشکسالی شدید رنج برده است."],
+  "flood|serious flooding":["سیل‌گرفتگی شدید","باران شدید باعث سیل‌گرفتگی شد."],
+  "deforestation|rapid deforestation":["جنگل‌زدایی سریع","جنگل‌زدایی زیستگاه‌های طبیعی را نابود می‌کند."],
+  "renewable|renewable energy":["انرژی تجدیدپذیر","انرژی خورشیدی منبعی تجدیدپذیر است."],
+  "sustainable|sustainable development":["توسعهٔ پایدار","ما به توسعهٔ پایدار نیاز داریم."],
+  "absorb|absorb heat":["گرما را جذب کردن","اقیانوس‌ها مقدار زیادی گرما جذب می‌کنند."],
+  "melt|melt rapidly":["به‌سرعت ذوب شدن","یخچال‌های طبیعی به‌سرعت در حال ذوب شدن هستند."],
+  "release|release gases":["گازها را منتشر کردن","کارخانه‌ها گازهای گلخانه‌ای منتشر می‌کنند."],
+  "village|small village":["روستای کوچک","این روستا حس قوی‌ای از همبستگی اجتماعی دارد."],
+  "rapidly|learn rapidly":["به‌سرعت یاد گرفتن","کودکان اغلب زبان محلی را سریع‌تر از والدینشان یاد می‌گیرند."],
+  "surrounding|surrounding circumstances":["شرایط پیرامونی","ما شرایط مربوط به نقل‌مکان خانواده‌های جوان را بررسی کردیم."],
+  "environmental|environmental science":["علوم محیط‌زیست","دانش‌آموزان پروژه‌هایشان را به مسابقهٔ ملی علوم محیط‌زیست فرستادند."],
+  "grapes|sweet grapes":["انگورهای شیرین","یک خوشه انگور تازه خریدیم."],
+  "deserted|a deserted street":["خیابانی متروک","پارک صبح زود تقریباً خالی از جمعیت بود."],
+  "warm and sunny|warm and sunny weather":["هوای گرم و آفتابی","بعدازظهری گرم و آفتابی بود."],
+  "over|over a year":["بیش از یک سال","پروژه بیش از شش ماه طول کشید."],
+  "lack of|lack of time":["کمبود وقت","کمبود خواب می‌تواند بر تمرکز تأثیر بگذارد."],
+  "environment|protect the environment":["از محیط‌زیست محافظت کردن","باید از محیط‌زیست طبیعی محافظت کنیم."],
+  "rare|a rare sight":["منظره‌ای نادر","دیدن برف در اینجا اتفاقی نسبتاً نادر است."],
+  "device|electronic device":["دستگاه الکترونیکی","استفاده از این دستگاه آسان است."],
+  "gadget|useful gadget":["وسیلهٔ کاربردی","این وسیلهٔ کوچک در وقت صرفه‌جویی می‌کند."],
+  "component|main component":["جزء اصلی","باتری جزء مهمی از دستگاه است."],
+  "feature|special feature":["قابلیت ویژه","این تلفن چند قابلیت کاربردی دارد."],
+  "screen|touch screen":["صفحهٔ لمسی","صفحه‌نمایش بسیار روشن است."],
+  "portable|portable computer":["رایانهٔ قابل‌حمل","به یک رایانهٔ قابل‌حمل نیاز دارم."],
+  "compact|compact design":["طراحی جمع‌وجور","این دوربین طراحی جمع‌وجوری دارد."],
+  "operate|operate a machine":["دستگاهی را به کار انداختن","باید یاد بگیرید چگونه دستگاه را به کار بیندازید."],
+  "install|install software":["نرم‌افزار نصب کردن","من جدیدترین نرم‌افزار را نصب کردم."],
+  "function|main function":["کارکرد اصلی","کارکرد اصلی این دکمه روشن کردن دستگاه است."],
+  "equipment|medical equipment":["تجهیزات پزشکی","بیمارستان به تجهیزات پزشکی مدرن نیاز دارد."],
+  "workout time|my workout time":["زمان ورزش من","عصر زمان موردعلاقهٔ من برای ورزش است."],
+  "graph|line graph":["نمودار خطی","نمودار تغییرات را در گذر زمان نشان می‌دهد."],
+  "chart|bar chart":["نمودار میله‌ای","نمودار میله‌ای پنج کشور را مقایسه می‌کند."],
+  "axis|vertical axis":["محور عمودی","محور عمودی جمعیت را نشان می‌دهد."],
+  "figure|annual figures":["آمار سالانه","آمار در سال ۲۰۲۰ افزایش یافت."],
+  "proportion|large proportion":["بخش بزرگی","بخش بزرگی از دانش‌آموزان قبول شدند."],
+  "segment|small segment":["بخش کوچک","کوچک‌ترین بخش نمایانگر حمل‌ونقل است."],
+  "illustrate|illustrate a trend":["روندی را نشان دادن","نمودار روند را نشان می‌دهد."],
+  "indicate|indicate a change":["تغییری را نشان دادن","آمار افزایش اندکی را نشان می‌دهد."],
+  "horizontal|horizontal line":["خط افقی","سال‌ها روی محور افقی قرار دارند."],
+  "vertical|vertical axis":["محور عمودی","محور عمودی مقدار کل را نشان می‌دهد."],
+  "increase|increase significantly":["به‌طور چشمگیری افزایش یافتن","فروش به‌طور چشمگیری افزایش یافت."],
+  "decrease|decrease gradually":["به‌تدریج کاهش یافتن","این تعداد به‌تدریج کاهش یافت."],
+  "fluctuate|fluctuate considerably":["به‌میزان زیادی نوسان کردن","قیمت‌ها در طول سال نوسان زیادی داشتند."],
+  "decline|decline steadily":["به‌طور پیوسته کاهش یافتن","جمعیت به‌طور پیوسته کاهش یافت."],
+  "peak|peak at":["در نقطه‌ای به اوج رسیدن","این رقم در ۸۰ درصد به اوج رسید."],
+  "remain|remain stable":["ثابت ماندن","این نرخ ثابت ماند."],
+  "dramatic|dramatic increase":["افزایش چشمگیر","افزایش چشمگیری رخ داد."],
+  "gradual|gradual decline":["کاهش تدریجی","نمودار کاهش تدریجی را نشان می‌دهد."],
+  "steady|steady growth":["رشد باثبات","این شرکت رشد باثباتی را تجربه کرد."],
+  "approximately|approximately 50 percent":["تقریباً پنجاه درصد","تقریباً نیمی از گروه موافق بودند."],
+  "similarity|similarity between":["شباهت میانِ","شباهت آشکاری میان آن‌ها وجود دارد."],
+  "difference|significant difference":["تفاوت قابل‌توجه","تفاوت قابل‌توجهی وجود دارد."],
+  "contrast|sharp contrast":["تضاد آشکار","میان نتایج تضاد آشکاری وجود دارد."],
+  "comparison|make a comparison":["مقایسه‌ای انجام دادن","این مقایسه تفاوت مهمی را آشکار می‌کند."],
+  "whereas|whereas others":["درحالی‌که دیگران","بعضی شهرها را ترجیح می‌دهند، درحالی‌که دیگران روستاها را ترجیح می‌دهند."],
+  "likewise|likewise important":["به همان اندازه مهم","عامل دوم نیز به همان اندازه مهم است."],
+  "resemble|closely resemble":["شباهت زیادی داشتن به","این دو ساختمان شباهت زیادی به یکدیگر دارند."],
+  "differ|differ significantly":["تفاوت چشمگیری داشتن","نتایج تفاوت چشمگیری با هم دارند."],
+  "equivalent|roughly equivalent":["تقریباً معادل","این دو مقدار تقریباً برابرند."],
+  "identical|identical results":["نتایج یکسان","آزمایش‌ها نتایج یکسانی به دست دادند."],
+  "cause|main cause":["علت اصلی","علت اصلی هنوز ناشناخته است."],
+  "effect|negative effect":["تأثیر منفی","آلودگی تأثیر منفی بر سلامت دارد."],
+  "consequence|serious consequence":["پیامد جدی","این تصمیم ممکن است پیامدهای جدی داشته باشد."],
+  "factor|contributing factor":["عامل مؤثر","هزینه عامل مهمی است."],
+  "impact|significant impact":["تأثیر قابل‌توجه","فناوری تأثیر قابل‌توجهی بر آموزش دارد."],
+  "result|direct result":["نتیجهٔ مستقیم","این نتیجهٔ مستقیم آن سیاست است."],
+  "lead to|lead to problems":["به مشکلات منجر شدن","برنامه‌ریزی ضعیف می‌تواند به مشکلاتی منجر شود."],
+  "result in|result in failure":["به شکست منجر شدن","این اشتباه به شکست منجر شد."],
+  "contribute to|contribute to growth":["به رشد کمک کردن","آموزش به رشد اقتصادی کمک می‌کند."],
+  "therefore|therefore necessary":["بنابراین ضروری","جاده بسته است؛ بنابراین باید منتظر بمانیم."],
+  "consequently|consequently, the":["در نتیجه،","در نتیجه، افراد کمتری درخواست دادند."],
+  "less|less time":["زمان کمتر","این هفته وقت آزاد کمتری دارم."],
+  "once|once a week":["هفته‌ای یک بار","ما هفته‌ای یک بار همدیگر را می‌بینیم."],
+  "same|the same as":["همانندِ","ما نظر یکسانی داریم."],
+  "similar to|be similar to":["شبیه به","این طرح شبیه طرح قدیمی است."],
+  "causes|main causes":["علت‌های اصلی","استرس برای بعضی افراد مشکل ایجاد می‌کند."],
+  "different|different from":["متفاوت از","شرایط در هر جامعه‌ای متفاوت است."],
+  "great influence|have a great influence":["تأثیر زیادی داشتن","تجربه‌های اولیه تأثیر زیادی بر ما دارند."],
+  "many advantages|have many advantages":["مزایای زیادی داشتن","یادگیری زبان دوم مزایای زیادی دارد."],
+  "close range|at close range":["از فاصلهٔ نزدیک","می‌توانید جزئیات را از فاصلهٔ نزدیک مشاهده کنید."],
+  "future|in the future":["در آینده","باید برای آینده با دقت برنامه‌ریزی کنیم."],
+  "explosive|explosive growth":["رشد انفجاری","ابزارهای دیجیتال رشد انفجاری داشته‌اند."],
+  "expand|expand vocabulary":["دامنهٔ واژگان را گسترش دادن","مطالعه به من کمک می‌کند دامنهٔ واژگانم را گسترش دهم."],
+  "busier|busier schedules":["برنامه‌های شلوغ‌تر","زندگی مدرن برای بیشتر مردم شلوغ‌تر شده است."],
+  "similar|very similar":["بسیار شبیه","دیدگاه‌های آن‌ها کاملاً شبیه هم است."],
+  "interests|shared interests":["علایق مشترک","دوستان خوب اغلب علایق مشترکی دارند."],
+  "happier|feel happier":["شادتر احساس کردن","مردم اغلب وقتی فعال می‌مانند احساس شادی بیشتری می‌کنند."],
+  "prevent|prevent disease":["از بیماری پیشگیری کردن","ورزش می‌تواند به پیشگیری از بیماری کمک کند."],
+  "persuade|persuade someone":["کسی را متقاعد کردن","او او را متقاعد کرد به تیم بپیوندد."],
+  "convince|convince someone":["کسی را قانع کردن","شواهد هیئت‌منصفه را قانع کرد."],
+  "argument|strong argument":["استدلالی قوی","او استدلالی قوی مطرح کرد."],
+  "evidence|clear evidence":["شواهد روشن","شواهد روشنی از بهبود وجود دارد."],
+  "claim|make a claim":["ادعایی مطرح کردن","این گزارش ادعای مهمی مطرح می‌کند."],
+  "assert|assert an opinion":["نظری را قاطعانه بیان کردن","او قاطعانه گفت که این طرح عملی خواهد شد."],
+  "imply|imply that":["تلویحاً بیان کردن که","حرف‌های او نشان می‌دهد که مخالف است."],
+  "justify|justify a decision":["تصمیمی را توجیه کردن","می‌توانی این تصمیم را توجیه کنی؟"],
+  "compelling|compelling evidence":["شواهد قانع‌کننده","وکیل شواهد قانع‌کننده‌ای ارائه کرد."],
+  "biased|biased opinion":["نظر جانبدارانه","این مقاله نظری جانبدارانه ارائه می‌دهد."],
+  "problem|serious problem":["مشکل جدی","ترافیک مشکل جدی‌ای است."],
+  "obstacle|major obstacle":["مانع بزرگ","کمبود پول مانع بزرگی است."],
+  "difficulty|face difficulties":["با دشواری روبه‌رو شدن","کسب‌وکارهای کوچک با دشواری‌های زیادی روبه‌رو هستند."],
+  "dilemma|ethical dilemma":["دوراهی اخلاقی","مدیر با دوراهی اخلاقی روبه‌رو شد."],
+  "damage|environmental damage":["آسیب زیست‌محیطی","طوفان خسارت جدی‌ای به بار آورد."],
+  "solve|solve a problem":["مشکلی را حل کردن","باید این مشکل را حل کنیم."],
+  "overcome|overcome difficulties":["بر دشواری‌ها غلبه کردن","او توانست بر دشواری‌های زیادی غلبه کند."],
+  "tackle|tackle an issue":["به مسئله‌ای رسیدگی کردن","دولت باید به بیکاری رسیدگی کند."],
+  "effective|effective solution":["راه‌حلی مؤثر","به راه‌حلی مؤثر نیاز داریم."],
+  "concept|basic concept":["مفهوم پایه","درک مفهوم پایه آسان است."],
+  "notion|common notion":["باور رایج","این باوری رایج است."],
+  "theory|scientific theory":["نظریهٔ علمی","این نظریه به‌طور گسترده بررسی شده است."],
+  "assumption|false assumption":["فرض نادرست","این استدلال بر فرضی نادرست بنا شده است."],
+  "perspective|different perspective":["دیدگاهی متفاوت","باید دیدگاه متفاوتی را در نظر بگیریم."],
+  "valid|valid argument":["استدلال معتبر","او استدلال معتبری مطرح کرد."],
+  "credible|credible source":["منبع معتبر","همیشه از منبع معتبر استفاده کنید."],
+  "speculate|speculate about":["دربارهٔ چیزی گمانه‌زنی کردن","کارشناسان همچنان دربارهٔ علت گمانه‌زنی می‌کنند."],
+  "evaluate|evaluate an idea":["ایده‌ای را ارزیابی کردن","باید ایده را با دقت ارزیابی کنیم."],
+  "situation|difficult situation":["موقعیت دشوار","باید موقعیت را درک کنیم."],
+  "value|personal values":["ارزش‌های شخصی","صداقت ارزش مهمی است."],
+  "decisions|make decisions":["تصمیم‌گیری کردن","باید تصمیم‌های مهمی بگیریم."],
+  "logic|use logic":["از منطق استفاده کردن","هنگام تصمیم‌گیری سعی کنید منطقی باشید."],
+  "main reason|the main reason for":["دلیل اصلیِ","دلیل اصلی تأخیر، آب‌وهوای بد بود."],
+  "most common|the most common cause":["شایع‌ترین علت","زمین‌خوردن یکی از شایع‌ترین علت‌های آسیب‌دیدگی است."],
+  "potentially|potentially dangerous":["بالقوه خطرناک","این وضعیت بالقوه خطرناک است."],
+  "include|include a range of":["شامل مجموعه‌ای از موارد بودن","این گزارش چندین عامل مهم را دربرمی‌گیرد."],
+  "whether|whether or not":["اینکه ... یا نه","مشخص نیست که این طرح عملی خواهد شد یا نه."],
+  "vary|vary from place to place":["از جایی به جای دیگر فرق داشتن","شرایط زندگی از منطقه‌ای به منطقهٔ دیگر متفاوت است."],
+  "be seen as|be seen as a responsibility":["به‌عنوان مسئولیت تلقی شدن","مراقبت‌های درمانی اغلب حقی اساسی تلقی می‌شود."],
+  "principally|principally responsible":["عمدتاً مسئول","هزینهٔ این خدمات عمدتاً بر عهدهٔ دولت است."],
+  "prime|prime responsibility":["مسئولیت اصلی","مسئولیت اصلی بر عهدهٔ دولت است."],
+  "inevitable|inevitable consequence":["پیامد اجتناب‌ناپذیر","برخی تغییرات بخش اجتناب‌ناپذیر زندگی هستند."],
+  "response|in response to":["در پاسخ به","دولت در پاسخ به نگرانی عمومی اقدام کرد."],
+  "according to|according to the report":["طبق گزارش","طبق گزارش، فقر افزایش یافته است."],
+  "dominant|dominant view":["دیدگاه غالب","دیدگاه غالب این است که حمایت باید در دسترس همه باشد."],
+  "priority|top priority":["اولویت اصلی","مراقبت‌های درمانی باید اولویت اصلی باشد."],
+  "context|different contexts":["موقعیت‌های گوناگون","آن‌ها در موقعیت‌های گوناگونی مانند بانک‌ها و مدارس نقش واسطهٔ زبانی را دارند."],
+  "such as|in contexts such as":["در موقعیت‌هایی مانند","آن‌ها در مکان‌های روزمره‌ای مانند مغازه‌ها، مطب پزشکان و کلانتری‌ها کمک می‌کنند."],
+  "among many others|among many others":["در میان موارد بسیار دیگر","آن‌ها در مدرسه‌ها، بانک‌ها و اداره‌های مسکن، در میان مکان‌های بسیار دیگر، کمک می‌کنند."],
+  "beyond|go beyond":["فراتر رفتن از","پروژه‌های خوب از نظریه فراتر می‌روند و راه‌حل‌های واقعی ارائه می‌دهند."],
+  "solution|practical solutions":["راه‌حل‌های کاربردی","پژوهشگران می‌کوشند برای مشکلات مهم زیست‌محیطی راه‌حل‌هایی پیدا کنند."],
+  "while|while one ... another":["درحالی‌که یکی ... دیگری","آبی به‌عنوان رنگ محبوب است، اما به‌ندرت در غذا اشتها‌آور به نظر می‌رسد."],
+  "popular|widely popular":["محبوبیت گسترده داشتن","آبی یکی از محبوب‌ترین رنگ‌ها در طراحی و مد است."],
+  "if you ask me|if you ask me,":["اگر نظر مرا بخواهید،","اگر نظر مرا بخواهید، تمرین کلید موفقیت است."],
+  "in my view|in my view,":["از نظر من،","از نظر من، این رویکرد کاربردی‌تر است."],
+  "i would argue that|I would argue that":["من معتقدم که","من معتقدم که ثبات از همه مهم‌تر است."],
+  "i would say|I would say that":["من می‌گویم که","من می‌گویم بستگی به موقعیت دارد."],
+  "strongly believe that|strongly believe that":["قویاً باور داشتن که","من قویاً باور دارم صداقت اعتماد می‌سازد."],
+  "as far as i'm concerned|as far as I'm concerned,":["تا جایی که به من مربوط است،","تا جایی که به من مربوط است، آن قانون منصفانه است."],
+  "i'm against|I'm against it":["مخالف آن بودن","من با اختیاری کردن حضور مخالفم."],
+  "i'm in favour of|I'm in favour of":["طرفدارِ چیزی بودن","من طرفدار یادگیری عملی هستم."],
+  "blood is thicker than water|blood is thicker than water":["خون از آب غلیظ‌تر است","مردم اغلب می‌گویند خون از آب غلیظ‌تر است."],
+  "proverb|a well-known proverb":["ضرب‌المثلی معروف","این ضرب‌المثلی رایج دربارهٔ پیوندهای خانوادگی است."],
+  "suggest|suggest an idea":["ایده‌ای پیشنهاد کردن","پیشنهاد می‌کنم با یک مرور کوتاه شروع کنیم."],
+  "firstly|firstly, consider":["نخست، در نظر بگیرید","نخست باید هزینه را در نظر بگیریم."],
+  "moreover|moreover, it is":["علاوه بر این،","علاوه بر این، این طرح مقرون‌به‌صرفه است."],
+  "furthermore|furthermore, research":["افزون بر این،","افزون بر این، پژوهش از این دیدگاه پشتیبانی می‌کند."],
+  "however|however, this":["بااین‌حال،","بااین‌حال، وضعیت همچنان دشوار است."],
+  "nevertheless|nevertheless important":["بااین‌وجود مهم","بااین‌وجود، مزایا روشن هستند."],
+  "although|although it seems":["اگرچه به نظر می‌رسد","اگرچه گران است، کاربردی است."],
+  "in addition|in addition to":["علاوه بر این","علاوه بر این، این خدمت رایگان است."],
+  "in conclusion|in conclusion,":["در نتیجه،","در نتیجه، اقدام ضروری است."],
+  "clearly|clearly demonstrate":["به‌روشنی نشان دادن","نتایج مشکل را به‌روشنی نشان می‌دهند."],
+  "obviously|obviously important":["آشکارا مهم","این آشکارا مسئلهٔ مهمی است."],
+  "particularly|particularly useful":["به‌ویژه مفید","این روش به‌ویژه مفید است."],
+  "relatively|relatively cheap":["نسبتاً ارزان","این خدمت نسبتاً ارزان است."],
+  "extremely|extremely difficult":["بسیار دشوار","امتحان بسیار دشوار بود."],
+  "slightly|slightly different":["کمی متفاوت","نتیجهٔ دوم کمی متفاوت است."],
+  "undoubtedly|undoubtedly important":["بی‌تردید مهم","آموزش بی‌تردید اهمیت دارد."],
+  "apparently|apparently successful":["ظاهراً موفق","ظاهراً پروژه موفق بود."],
+  "presumably|presumably because":["احتمالاً به این دلیل که","او احتمالاً خسته بود."],
+  "fortunately|fortunately, no":["خوشبختانه، هیچ‌کس ... نشد","خوشبختانه هیچ‌کس آسیب ندید."],
+  "considerable|considerable amount":["مقدار قابل‌توجه","این پروژه به سرمایه‌گذاری قابل‌توجهی نیاز دارد."],
+  "substantial|substantial increase":["افزایش چشمگیر","فروش افزایش چشمگیری داشت."],
+  "marginal|marginal difference":["تفاوت ناچیز","فقط تفاوت ناچیزی وجود داشت."],
+  "slight|slight improvement":["بهبود اندک","وضعیت بیمار اندکی بهتر شد."],
+  "significant|significant change":["تغییر قابل‌توجه","این پژوهش تغییر قابل‌توجهی یافت."],
+  "virtually|virtually impossible":["تقریباً غیرممکن","انجام این کار تقریباً غیرممکن بود."],
+  "entirely|entirely different":["کاملاً متفاوت","این دو موقعیت کاملاً متفاوت هستند."],
+  "merely|merely a suggestion":["فقط یک پیشنهاد","این فقط یک پیشنهاد بود."],
+  "undeniably|undeniably important":["بی‌تردید مهم","این موضوع بی‌تردید اهمیت دارد."],
+  "previous|the previous year":["سال قبل","او را در شغل قبلی‌ام دیدم."],
+  "have you|Have you ever...?":["آیا تا به حال ...؟","آیا تا به حال از کشور دیگری دیدن کرده‌اید؟"],
+  "apart|live apart":["جدا از هم زندگی کردن","دو برادر جدا از هم زندگی می‌کنند."],
+  "separate|separate rooms":["اتاق‌های جداگانه","آن‌ها اتاق‌خواب‌های جداگانه دارند."],
+  "ages|for ages":["برای مدت‌ها","مدت‌هاست او را ندیده‌ام."],
+  "wet|get wet":["خیس شدن","کفش‌هایم زیر باران خیس شدند."],
+  "heard|have you heard":["خبر را شنیده‌ای؟","خبر را شنیده‌ای؟"],
+  "getting late|it's getting late":["دیر وقت شدن","دارد دیر می‌شود، پس بهتر است برویم."],
+  "worse|get worse":["بدتر شدن","هوا دارد بدتر می‌شود."],
+  "worst|the worst experience":["بدترین تجربه","آن بدترین روز هفته‌ام بود."],
+  "look for|look for a job":["دنبال کار گشتن","من دنبال شغل جدیدی می‌گردم."],
+  "have found|have found a solution":["راه‌حلی پیدا کرده‌اند","ما راه‌حلی پیدا کرده‌ایم."],
+  "think about|think about a problem":["دربارهٔ مشکلی فکر کردن","باید دربارهٔ پیشنهادت فکر کنم."],
+  "too much|too much time":["زمان بیش از حد","برای یک سؤال بیش از حد وقت نگذارید."],
+  "right|the right answer":["پاسخ درست","فکر می‌کنم این پاسخ درست است."],
+  "a lot|a lot of time":["زمان زیاد","من زیاد تمرین می‌کنم."],
+  "wear|wear a jacket":["کاپشن پوشیدن","من معمولاً لباس‌های راحت می‌پوشم."],
+  "nearly|nearly all":["تقریباً همه","تقریباً همهٔ دانش‌آموزان در امتحان قبول شدند."],
+  "appear|appear to be":["به نظر رسیدن","به نظر می‌رسد وضعیت در حال بهتر شدن است."],
+  "through|through local services":["از طریق خدمات محلی","حمایت از طریق سازمان‌های محلی ارائه می‌شود."],
+  "whole|the whole community":["تمام جامعه","تمام جامعه از این پروژه بهره‌مند شد."],
+  "collect|collect information":["اطلاعات جمع‌آوری کردن","مقام‌ها از خانوارهای محلی اطلاعات جمع‌آوری کردند."],
+  "century|the nineteenth century":["قرن نوزدهم","این سیاست در قرن نوزدهم تغییر کرد."],
+  "since|since last year; since it happened":["از سال گذشته؛ از زمانی که اتفاق افتاد","از زمانی که سیاست تغییر کرد، وضعیت بهتر شده است."],
+  "interrupt|interrupt someone":["حرف کسی را قطع کردن","لطفاً هنگام توضیح روند، حرف سخنران را قطع نکنید."],
+  "affect|negatively affect":["تأثیر منفی گذاشتن بر","نقل‌مکان در سنین پایین می‌تواند بر رشد کودکان پیش‌دبستانی تأثیر بگذارد."],
+  "development|child development":["رشد کودک","تجربه‌های اولیه نقش مهمی در رشد کودک دارند."],
+  "condition|living conditions":["شرایط زندگی","شرایط پیرامون جابه‌جایی می‌تواند بر سازگاری کودکان اثر بگذارد."],
+  "indeed|or indeed":["یا حتی","روشن نیست که خودِ جابه‌جایی یا حتی استرس ناشی از آن باعث مشکلات می‌شود یا نه."],
+  "excellent|excellent entries":["آثار ارسالی عالی","داوران پروژه‌های عالی زیادی را از سراسر کشور بررسی کردند."],
+  "wide range|a wide range of":["دامنهٔ گسترده‌ای از","پروژه‌های ارسالی طیف گسترده‌ای از موضوعات زیست‌محیطی را پوشش دادند."],
+  "specific|specific details":["جزئیات مشخص","می‌توانی نمونهٔ مشخص‌تری به من بدهی؟"],
+  "quite|quite good":["نسبتاً خوب","نتیجه بسیار چشمگیر بود."],
+  "tedious|a tedious task":["کاری خسته‌کننده و ملال‌آور","پر کردن فرم‌های طولانی می‌تواند ملال‌آور باشد."],
+  "that|that is why":["به همین دلیل","به همین دلیل می‌خواستم آن را با شما در میان بگذارم."],
+  "i have caused|have caused problems":["باعث مشکل شده‌ام","امیدوارم دردسری ایجاد نکرده باشم."],
+  "almost|almost every day":["تقریباً هر روز","تقریباً هر روز یادداشت‌هایم را مرور می‌کنم."],
+  "fine|sounds fine":["به نظر خوب می‌رسد","از نظر من خوب است."],
+  "never seem|never seem to":["انگار هیچ‌وقت ... نمی‌شوند","بعضی‌ها انگار هیچ‌وقت انرژی‌شان تمام نمی‌شود."],
+  "stood up|stood up to speak":["برای صحبت کردن ایستاد","او ایستاد و به سؤال پاسخ داد."],
+  "though|even though":["با اینکه","با اینکه باران می‌بارید، باز هم بیرون رفتیم."],
+  "already|already finished":["از قبل تمام کرده","من آن واژه‌ها را قبلاً مرور کرده‌ام."],
+  "keeping|keeping in touch":["در تماس ماندن","در تماس ماندن با دوستان تلاش می‌خواهد."],
+  "letters|write letters":["نامه نوشتن","مردم قبلاً بیشتر نامه می‌نوشتند."],
+  "fell|fell behind":["عقب افتاد","هفتهٔ گذشته در مطالعه‌ام عقب افتادم."],
+  "often|very often":["خیلی اوقات","من خیلی اوقات بیرون غذا نمی‌خورم."],
+  "exciting|an exciting opportunity":["فرصتی هیجان‌انگیز","شروع یک پروژهٔ جدید هیجان‌انگیز است."],
+  "during this stage|during this stage":["در طول این مرحله","در این مرحله، عادت‌ها به‌سرعت شکل می‌گیرند."],
+  "will not|will not happen":["اتفاق نخواهد افتاد","این مشکلی ایجاد نخواهد کرد."],
+  "seems|it seems":["به نظر می‌رسد","به نظر می‌رسد ایدهٔ خوبی باشد."],
+  "could|could be":["ممکن است باشد","این می‌تواند تفاوت بزرگی ایجاد کند."],
+  "i was born|I was born in":["من در ... به دنیا آمدم","من در تهران به دنیا آمدم."],
+  "nowadays|nowadays, people":["امروزه مردم","امروزه بسیاری از کارها به‌صورت آنلاین انجام می‌شوند."],
+  "they|they say":["می‌گویند","می‌گویند تمرین آدم را کامل می‌کند."],
+  "definitely|definitely agree":["قطعاً موافق بودن","من قطعاً می‌خواهم این فهرست را تمام کنم."],
+  "generally|generally speaking":["به‌طور کلی","به‌طور کلی، من توضیح‌های ساده را ترجیح می‌دهم."]
+};
+
+</script>
+<script>
+
+const units = [
+{
+id:1,
+title:"Health, Medicine & First Aid",
+description:"سلامت، بیماری‌ها، علائم، درمان، داروها و کمک‌های اولیه",
+words:[
+["symptom","noun","/ˈsɪmptəm/","علامت بیماری","common symptom","A cough is a common symptom of a cold."],
+["diagnosis","noun","/ˌdaɪəɡˈnoʊsɪs/","تشخیص بیماری","accurate diagnosis","Early diagnosis can improve treatment."],
+["treatment","noun","/ˈtriːtmənt/","درمان","medical treatment","The patient needs further treatment."],
+["infection","noun","/ɪnˈfekʃən/","عفونت","bacterial infection","The infection spread quickly."],
+["recovery","noun","/rɪˈkʌvəri/","بهبودی","complete recovery","She made a quick recovery."],
+["addiction","noun","/əˈdɪkʃən/","اعتیاد","drug addiction","Addiction can affect the whole family."],
+["suffer","verb","/ˈsʌfər/","رنج بردن؛ مبتلا بودن","suffer from stress","Many people suffer from back pain."],
+["prescribe","verb","/prɪˈskraɪb/","تجویز کردن","prescribe medication","The doctor prescribed a different medicine."],
+["chronic","adjective","/ˈkrɑːnɪk/","مزمن","chronic condition","He has a chronic health problem."],
+["med","noun","/med/","دارو (شکل کوتاه و غیررسمی medication)","take medication","He needs to take his medication."],
+["hurts","verb","/hɜːrts/","آسیب می‌زند؛ درد دارد","it hurts","It hurts when people ignore you."],
+["wear glasses","phrase","/wer ˈɡlæsɪz/","عینک زدن","need to wear glasses","I wear glasses when I read."],
+["bandage","noun","/ˈbændɪdʒ/","باند؛ پانسمان","apply a bandage","The nurse put a bandage on his arm."],
+["cream","noun","/kriːm/","کِرِم؛ پماد","apply cream","Apply the cream to the affected area."],
+["capsule","noun","/ˈkæpsuːl/","کپسول","take a capsule","Take one capsule with water."],
+["tablet","noun","/ˈtæblət/","قرص","take a tablet","She took a tablet for her headache."],
+["plaster","noun","/ˈplæstər/","چسب زخم","put on a plaster","He put a plaster over the small cut."],
+["syrup","noun","/ˈsɪrəp/","شربت دارویی","cough syrup","The doctor recommended some cough syrup."],
+["cuff","noun","/kʌf/","کاف؛ بازوبند فشارسنج","blood pressure cuff","The nurse wrapped the cuff around his arm."],
+["jab","noun","/dʒæb/","آمپول؛ تزریق (غیررسمی)","get a jab","Many people get a flu jab every year."],
+["stethoscope","noun","/ˈsteθəˌskoʊp/","گوشی پزشکی","use a stethoscope","The doctor listened to his chest with a stethoscope."],
+["syringe","noun","/səˈrɪndʒ/","سرنگ","disposable syringe","The medicine was given using a syringe."],
+["thermometer","noun","/θərˈmɑːmɪtər/","دماسنج؛ تب‌سنج","digital thermometer","Use a thermometer to check your temperature."],
+["inhaler","noun","/ɪnˈheɪlər/","اسپری تنفسی","use an inhaler","He uses an inhaler when he has difficulty breathing."],
+["fatality","noun","/fəˈtæləti/","مرگ؛ مورد فوت","road fatalities","The number of road fatalities has fallen."],
+["fall","verb","/fɔːl/","افتادن؛ سقوط کردن","fall down","Older people may fall more easily."],
+["injury","noun","/ˈɪndʒəri/","آسیب؛ جراحت","serious injury","He suffered a serious injury."],
+["burn","noun","/bɜːrn/","سوختگی","a minor burn","The child had a minor burn."],
+["get burnt","phrase","/ɡet bɜːrnt/","سوختن؛ دچار سوختگی شدن","get badly burnt","You can get burnt by hot objects."],
+["scalded","adjective","/ˈskɔːldɪd/","دچار سوختگی با مایع داغ","be scalded by hot water","The child was scalded by hot water."],
+["first aid kit","noun","/ˌfɜːrst ˈeɪd kɪt/","جعبه کمک‌های اولیه","keep a first aid kit","Every school should have a first aid kit."],
+["disability","noun","/ˌdɪsəˈbɪləti/","معلولیت؛ ناتوانی","physical disability","People with disabilities should have equal opportunities."],
+["appetizing","adjective","/ˈæpətaɪzɪŋ/","اشتهاآور؛ خوشمزه و وسوسه‌انگیز برای خوردن","look appetizing","Blue food is often considered less appetizing than other foods."],
+["avoid","verb","/əˈvɔɪd/","اجتناب کردن از؛ دوری کردن از؛ پرهیز کردن","avoid something","Humans learned to avoid food that looked spoiled or unsafe."],
+["toxic","adjective","/ˈtɑːksɪk/","سمی؛ زهرآگین؛ مضر","toxic substances","People avoid eating plants that may be toxic or harmful."],
+["spoiled","adjective","/spɔɪld/","فاسدشده؛ خراب‌شده (در مورد غذا یا میوه)","spoiled food","Researchers note that spoiled food often shows dark or unusual colours."],
+["dyed","adjective / verb","/daɪd/","رنگ‌شده؛ رنگرزی‌شده (در متن: food dyed blue)","dyed blue","Participants were served food that had been dyed blue."],
+["served","verb","/sɜːrvd/","سرو شده؛ ارائه شده یا گذاشته شده برای خوردن","be served to","When blue-dyed food was served to subjects, their appetite dropped."],
+["keep fit","phrase","/kiːp fɪt/","تندرست و سرحال ماندن","try to keep fit","Exercising regularly helps me keep fit."],
+["keep in shape","phrase","/kiːp ɪn ʃeɪp/","خوش‌فرم و آماده نگه داشتن بدن","stay in shape","Swimming and jogging help keep in shape."],
+["jogging","noun","/ˈdʒɑːɡɪŋ/","دویدن آهسته / جاگینگ","go jogging","I enjoy jogging in the park in the morning."],
+["work out","verb/phrase","/wɜːrk aʊt/","ورزش کردن؛ تمرین بدنی انجام دادن","work out regularly","She works out three times a week."],
+["exhausting","adjective","/ɪɡˈzɔːstɪŋ/","بسیار خسته‌کننده؛ فرساینده","exhausting training","The match was physically exhausting."],
+["dye","verb/noun","/daɪ/","رنگ کردن / رنگ مصنوعی یا خوراکی","dye food","Food manufacturers sometimes dye products to make them look brighter."]
+]
+},
+{
+id:2,
+title:"Family, People & Relationships",
+description:"خانواده، خویشاوندان، دوستان، روابط بین‌فردی و ارتباطات اجتماعی",
+words:[
+["sibling","noun","/ˈsɪblɪŋ/","خواهر یا برادر","younger sibling","I have two younger siblings."],
+["get on with","phrase","/ɡet ˈɑːn wɪð/","با کسی رابطه خوبی داشتن","get on well with someone","I get on well with my colleagues."],
+["don't get on","phrase","/doʊnt ɡet ˈɑːn/","با هم کنار نیامدن","don't get on with someone","They don't get on with each other."],
+["look up to","phrase","/lʊk ˈʌp tuː/","تحسین کردن؛ الگو دانستن","look up to someone","I look up to my older sister."],
+["be in touch with","phrase","/biː ɪn ˈtʌtʃ wɪð/","با کسی در ارتباط بودن","keep in touch with someone","I am still in touch with my friends."],
+["fall out with","phrase","/fɔːl ˈaʊt wɪð/","با کسی قهر یا دعوا کردن","fall out with a friend","I don't want to fall out with him."],
+["fell out","phrase","/fel ˈaʊt/","قهر کردند؛ گذشته fall out","fell out with someone","They fell out last year."],
+["falls out","phrase","/fɔːlz ˈaʊt/","قهر می‌کند؛ دعوا می‌کند","falls out with someone","He sometimes falls out with his brother."],
+["grow apart from","phrase","/ɡroʊ əˈpɑːrt frəm/","به‌تدریج از کسی دور شدن","grow apart from a friend","Old friends can grow apart."],
+["take after","phrase","/teɪk ˈæftər/","از نظر ظاهر یا رفتار به کسی رفتن","take after your mother","I take after my father."],
+["grow up together","phrase","/ɡroʊ ʌp təˈɡeðər/","با هم بزرگ شدن","grow up together","We grew up together."],
+["grow up with","phrase","/ɡroʊ ʌp wɪð/","در کنار کسی بزرگ شدن","grow up with siblings","She grew up with two brothers."],
+["grew","verb","/ɡruː/","گذشته grow؛ رشد کرد","grew up","He grew up in a small town."],
+["close to","phrase","/ˈkloʊs tuː/","نزدیک به؛ صمیمی با","be close to someone","I am close to my cousin."],
+["cheater","noun","/ˈtʃiːtər/","فرد متقلب؛ کسی که تقلب می‌کند","a dishonest cheater","Nobody likes a cheater."],
+["cousin","noun","/ˈkʌzən/","پسرعمو؛ دخترعمو؛ پسرخاله و مانند آن","a close cousin","My cousin lives in London."],
+["still","adverb","/stɪl/","هنوز؛ همچنان","still keep in touch","We still keep in touch."],
+["friend","noun","/frend/","دوست","a close friend","She is my best friend."],
+["mate","noun","/meɪt/","رفیق؛ دوست (غیررسمی)","a good mate","He is an old mate of mine."],
+["flatmate","noun","/ˈflætmeɪt/","هم‌خانه","share with a flatmate","My flatmate is tidy."],
+["sister-in-law","noun","/ˈsɪstər ɪn lɔː/","خواهرشوهر؛ خواهرزن؛ زن برادر","my sister-in-law","My sister-in-law is a doctor."],
+["brother-in-law","noun","/ˈbrʌðər ɪn lɔː/","برادرشوهر؛ برادرزن؛ شوهر خواهر","my brother-in-law","My brother-in-law works nearby."],
+["husband","noun","/ˈhʌzbənd/","شوهر","her husband","Her husband works from home."],
+["partner","noun","/ˈpɑːrtnər/","همسر؛ شریک","life partner","My partner supports my plans."],
+["acquaintance","noun","/əˈkweɪntəns/","آشنا","a casual acquaintance","He is an acquaintance, not a close friend."],
+["stranger","noun","/ˈstreɪndʒər/","غریبه","a complete stranger","Do not share personal details with a stranger."],
+["aunt","noun","/ænt/","عمه؛ خاله","my aunt","My aunt lives near us."],
+["great-aunt","noun","/ˈɡreɪt ænt/","عمه‌بزرگ؛ خاله‌بزرگ","my great-aunt","My great-aunt is over eighty."],
+["half-sister","noun","/ˈhæf ˌsɪstər/","خواهر ناتنی با یک والد مشترک","older half-sister","She has an older half-sister."],
+["half-brother","noun","/ˈhæf ˌbrʌðər/","برادر ناتنی با یک والد مشترک","younger half-brother","My half-brother lives abroad."],
+["stepsister","noun","/ˈstepˌsɪstər/","خواهر ناتنی از طریق ازدواج والدین","my stepsister","I get on well with my stepsister."],
+["stepbrother","noun","/ˈstepˌbrʌðər/","برادر ناتنی از طریق ازدواج والدین","my stepbrother","My stepbrother is my age."],
+["adulthood","noun","/əˈdʌlthʊd/","بزرگسالی","reach adulthood","People become more independent in adulthood."],
+["lifelong","adjective","/ˈlaɪflɔːŋ/","مادام‌العمر؛ همیشگی","lifelong friend","They have a lifelong friendship."],
+["non-identical","adjective","/ˌnɑːn aɪˈdentɪkəl/","غیرهمسان","non-identical twins","Non-identical twins can look different."],
+["older","adjective","/ˈoʊldər/","بزرگ‌تر؛ مسن‌تر","older brother","My older brother is married."],
+["widow","noun","/ˈwɪdoʊ/","زن بیوه","a young widow","The widow lives with her daughter."],
+["widower","noun","/ˈwɪdoʊər/","مرد بیوه","a recent widower","The widower received support from his family."],
+["spouse","noun","/spaʊs/","همسر","a spouse's name","You can bring your spouse to the event."],
+["divorced","adjective","/dɪˈvɔːrst/","طلاق‌گرفته","get divorced","They got divorced last year."],
+["other half","phrase","/ˌʌðər ˈhæf/","نیمه دیگر؛ همسر یا شریک زندگی","my other half","He introduced me to his other half."],
+["unmarried","adjective","/ˌʌnˈmærid/","مجرد؛ ازدواج‌نکرده","remain unmarried","He remained unmarried."],
+["same-sex","adjective","/ˌseɪm ˈseks/","هم‌جنس","same-sex couples","The article discusses same-sex marriage."],
+["to each other","phrase","/tuː iːtʃ ˈʌðər/","به یکدیگر","talk to each other","They listen to each other."],
+["lie","noun/verb","/laɪ/","دروغ؛ دروغ گفتن","tell a lie","It is better not to lie."],
+["parenting","noun","/ˈperəntɪŋ/","والدگری؛ شیوه فرزندپروری","parenting skills","Good parenting can support children's development."],
+["household","noun","/ˈhaʊshoʊld/","خانوار؛ اعضای یک خانه","low-income household","Each household received basic support."],
+["broker","noun","/ˈbroʊkər/","واسطه؛ دلال؛ میانجی (در متن: واسطه زبانی و ترجمه)","language broker","Child language brokers often translate or interpret on behalf of family members."],
+["behalf","noun","/bɪˈhæf/","به نمایندگی از؛ به نفع؛ از طرف","on behalf of","Youngsters often translate on behalf of family members who do not speak the local language."],
+["settle","verb","/ˈsetəl/","مستقر شدن؛ ساکن شدن؛ جاگیر شدن","settle into a new country","When settling into a new country, children often learn the local language rapidly."],
+["youngster","noun","/ˈjʌŋstər/","جوان؛ نوجوان؛ کودک یا فرد کم‌سن‌وسال","youngsters and adults","As a result, youngsters start taking on the role of language broker in various contexts."],
+["company","noun","/ˈkʌmpəni/","همراهی؛ همنشینی؛ مصاحبت","good company","I enjoy spending time in good company."],
+["miss out","phrase","/mɪs aʊt/","از دست دادن؛ محروم شدن از فرصت یا تجربه","miss out on something","I don't want to miss out on the trip."],
+["close contact","noun phrase","/ˌkloʊs ˈkɑːntækt/","ارتباط نزدیک و صمیمانه","close contact with family","Having close contact with relatives is important to me."],
+["grow up","verb/phrase","/ɡroʊ ʌp/","بزرگ شدن؛ رشد کردن","grow up in a city","I grew up in a busy neighbourhood."],
+["relatives","noun","/ˈrelətɪvz/","خویشاوندان؛ بستگان","close relatives","We visit our relatives at holidays."],
+["young adult","noun phrase","/ˌjʌŋ ˈædʌlt/","جوان بالغ؛ دوره جوانی","young adults","Becoming a young adult brings new responsibilities."],
+["lonely","adjective","/ˈloʊnli/","تنها؛ احساس تنهایی‌کننده","feel lonely","Living far from family can sometimes feel lonely."],
+["caring","adjective","/ˈkerɪŋ/","دلسوز؛ مهربان و مراقب","a caring person","She has a very caring personality."],
+["less selfish","phrase","/ˌles ˈselfɪʃ/","کم‌تر خودخواه؛ ملاحظه‌کارتر","become less selfish","Sharing life with others can make someone less selfish."],
+["friendship","noun","/ˈfrendʃɪp/","دوستی","close friendship","True friendship takes time and trust."],
+["settled","verb","/ˈsetəld/","مستقر شده؛ ساکن شده","settled in a place","After settling in a new city, people build new routines."],
+["interpret","verb","/ɪnˈtɜːrprət/","ترجمه شفاهی کردن؛ تفسیر کردن","interpret for family","Younger family members sometimes interpret for older relatives."]
+]
+},
+{
+id:3,
+title:"Personality, Behavior & Emotions",
+description:"ویژگی‌های شخصیتی، خلق‌وخو، رفتارها، احساسات و نگرش‌ها",
+words:[
+["autonomous","adjective","/ɔːˈtɑːnəməs/","مستقل؛ خودمختار","an autonomous person","She is an autonomous and confident person."],
+["consistent","adjective","/kənˈsɪstənt/","باثبات؛ سازگار","consistent behaviour","His performance is always consistent."],
+["conventional","adjective","/kənˈvenʃənəl/","سنتی؛ متعارف","conventional ideas","They prefer a conventional lifestyle."],
+["tolerant","adjective","/ˈtɑːlərənt/","بردبار؛ اهل مدارا","tolerant society","A tolerant society respects different opinions."],
+["vulnerable","adjective","/ˈvʌlnərəbəl/","آسیب‌پذیر","vulnerable people","Children can be particularly vulnerable."],
+["enthusiastic","adjective","/ɪnˌθuːziˈæstɪk/","مشتاق","enthusiastic supporter","She is an enthusiastic supporter."],
+["ambitious","adjective","/æmˈbɪʃəs/","بلندپرواز؛ جاه‌طلب","an ambitious person","She is ambitious and wants to improve her skills."],
+["blunt","adjective","/blʌnt/","رک؛ بی‌پرده","a blunt answer","He can be blunt when he gives his opinion."],
+["clever","adjective","/ˈklevər/","باهوش؛ زیرک","a clever idea","That was a clever way to solve the problem."],
+["creative","adjective","/kriˈeɪtɪv/","خلاق","a creative person","She is a creative person."],
+["good fun","phrase","/ˌɡʊd ˈfʌn/","سرگرم‌کننده؛ خوشایند","be good fun","The party was good fun."],
+["hard-working","adjective","/ˌhɑːrd ˈwɜːrkɪŋ/","سخت‌کوش","a hard-working student","He is a hard-working student."],
+["impatient","adjective","/ɪmˈpeɪʃənt/","کم‌طاقت؛ بی‌حوصله","get impatient","I get impatient when I have to wait."],
+["patient","adjective","/ˈpeɪʃənt/","صبور","a patient teacher","Our teacher is very patient."],
+["judgmental","adjective","/dʒʌdʒˈmentəl/","قضاوت‌گر","a judgmental attitude","Try not to be judgmental."],
+["nosy","adjective","/ˈnoʊzi/","فضول","a nosy neighbour","Our neighbour is a little nosy."],
+["open-minded","adjective","/ˌoʊpən ˈmaɪndɪd/","روشن‌فکر؛ پذیرا","an open-minded person","Be open-minded about new ideas."],
+["outgoing","adjective","/ˈaʊtɡoʊɪŋ/","اجتماعی؛ برون‌گرا","an outgoing personality","She has an outgoing personality."],
+["oversensitive","adjective","/ˌoʊvərˈsensətɪv/","بیش از حد حساس","feel oversensitive","He can be oversensitive to criticism."],
+["sensitive","adjective","/ˈsensətɪv/","حساس","a sensitive person","She is sensitive to other people's feelings."],
+["reliable","adjective","/rɪˈlaɪəbəl/","قابل اعتماد","a reliable friend","He is a reliable friend."],
+["self-assured","adjective","/ˌself əˈʃʊrd/","مطمئن به خود","a self-assured speaker","She sounds self-assured."],
+["sociable","adjective","/ˈsoʊʃəbəl/","معاشرتی","a sociable person","My brother is very sociable."],
+["stingy","adjective","/ˈstɪndʒi/","خسیس","a stingy person","He is too stingy to buy a present."],
+["confident","adjective","/ˈkɑːnfɪdənt/","بااعتمادبه‌نفس","feel confident","I feel more confident when I practise."],
+["behavior","noun","/bɪˈheɪvjər/","رفتار","good behaviour","Children learn through observation and behaviour."],
+["behave","verb","/bɪˈheɪv/","رفتار کردن","behave well","Please behave politely."],
+["rivalry","noun","/ˈraɪvəlri/","رقابت؛ چشم‌وهم‌چشمی","strong rivalry","There is strong rivalry between the teams."],
+["anxiety","noun","/æŋˈzaɪəti/","اضطراب","feel anxiety","Exams can cause anxiety."],
+["feelings","noun","/ˈfiːlɪŋz/","احساسات","hurt someone's feelings","You should respect other people's feelings."],
+["feel ignored","phrase","/fiːl ɪɡˈnɔːrd/","احساس نادیده گرفته شدن","feel ignored","Nobody wants to feel ignored."],
+["reassured","adjective","/ˌriːəˈʃʊrd/","مطمئن‌خاطر؛ آسوده‌شده","feel reassured","The doctor reassured the worried family."],
+["alarming","adjective","/əˈlɑːrmɪŋ/","نگران‌کننده؛ هشداردهنده","alarming rise","The report showed an alarming rise in accidents."],
+["attitude","noun","/ˈætɪtuːd/","نگرش؛ طرز فکر","public attitude","Public attitudes towards welfare can change."],
+["lazy","adjective","/ˈleɪzi/","تنبل","be considered lazy","People receiving support should not be labelled lazy."],
+["blame","noun","/bleɪm/","سرزنش؛ تقصیر","place the blame on","It is unfair to place all the blame on individuals."],
+["delighted","adjective","/dɪˈlaɪtɪd/","بسیار خرسند؛ خوشحال و مسرور","be delighted that","The organisers were delighted that the awards inspired practical projects."],
+["encourage","verb","/ɪnˈkɜːrɪdʒ/","تشویق کردن؛ ترغیب کردن؛ دلگرم کردن","encourage students to","These awards encourage young researchers to develop practical solutions."],
+["entertaining","adjective","/ˌentərˈteɪnɪŋ/","سرگرم‌کننده؛ جالب","an entertaining programme","The film was very entertaining."],
+["exhilarating","adjective","/ɪɡˈzɪləreɪtɪŋ/","سرشار از هیجان و نشاط؛ نشاط‌آور","an exhilarating experience","Winning the race felt exhilarating."],
+["into","preposition","/ˈɪntuː/","علاقه‌مند به؛ درگیرِ چیزی (غیررسمی)","be into something","I am really into sports and fitness."],
+["fanatical","adjective","/fəˈnætɪkəl/","متعصب؛ بسیار افراطی یا پرشور در علاقه‌مندی","fanatical about","He is fanatical about football."],
+["not the least bit interested","phrase","/nɑːt ðə liːst bɪt ˈɪntrəstɪd/","اصلاً و ابداً علاقه‌مند نبودن","not the least bit interested","I'm not the least bit interested in gossip."],
+["complain","verb","/kəmˈpleɪn/","شکایت کردن؛ گله کردن","complain about","People often complain about the traffic."],
+["upset","adjective/verb","/ʌpˈset/","ناراحت؛ دلخور / ناراحت کردن","get upset","She was upset when her plan changed."],
+["refused","verb","/rɪˈfjuːzd/","رد کرد؛ امتناع کرد","refused to do","He refused to accept the offer."],
+["very secretive","phrase","/ˌveri ˈsiːkrətɪv/","بسیار رازدار یا پنهان‌کار","be very secretive","Some people are very secretive about their plans."],
+["opinion","noun","/əˈpɪnjən/","نظر؛ عقیده","share an opinion","Everyone has a different opinion on this."],
+["prefer","verb","/prɪˈfɜːr/","ترجیح دادن","prefer to do","I prefer working in the morning."],
+["attention","noun","/əˈtenʃən/","توجه؛ دقت","pay attention","Please pay attention to the details."],
+["appreciate","verb","/əˈpriːʃieɪt/","قدردانی کردن؛ درک ارزشِ چیزی","appreciate help","I really appreciate your support."],
+["thankful for","phrase","/ˈθæŋkfəl fɔːr/","سپاسگزار بابتِ چیزی","thankful for","I am thankful for the opportunities I have."],
+["grateful","adjective","/ˈɡreɪtfəl/","سپاسگزار؛ قدردان","feel grateful","I feel grateful for good health."]
+]
+},
+{
+id:4,
+title:"Work, Business, Money & Economy",
+description:"کار، شغل، همکاران، درآمد، هزینه، دارایی، ارث و مسائل اقتصادی",
+words:[
+["client","noun","/ˈklaɪənt/","مشتری؛ موکل","a regular client","The company has many international clients."],
+["colleague","noun","/ˈkɑːliːɡ/","همکار","a close colleague","My colleague helped me with the project."],
+["employer","noun","/ɪmˈplɔɪər/","کارفرما","a large employer","The employer offers flexible working hours."],
+["employee","noun","/ɪmˈplɔɪiː/","کارمند","full-time employee","Every employee receives training."],
+["afford it","phrase","/əˈfɔːrd ɪt/","از پس هزینه‌اش برآمدن","be able to afford it","I can't afford it at the moment."],
+["colleagues","noun","/ˈkɑːliːɡz/","همکاران","work colleagues","I have lunch with my colleagues."],
+["coworkers","noun","/ˈkoʊˌwɜːrkərz/","همکاران","friendly coworkers","My coworkers are helpful."],
+["business partner","noun","/ˈbɪznəs ˌpɑːrtnər/","شریک تجاری","a trusted business partner","He started the company with a business partner."],
+["will","noun","/wɪl/","وصیت‌نامه","make a will","He made a will."],
+["making a will","phrase","/ˌmeɪkɪŋ ə ˈwɪl/","وصیت‌نامه تنظیم کردن","consider making a will","Making a will can clarify your wishes."],
+["inheritance","noun","/ɪnˈherɪtəns/","ارث؛ میراث","receive an inheritance","She received an inheritance from her aunt."],
+["estate","noun","/ɪˈsteɪt/","دارایی و املاک؛ ماترک","family estate","The estate was divided among the children."],
+["deceased","adjective","/dɪˈsiːst/","درگذشته","the deceased person","The document lists the property of the deceased."],
+["invalidate","verb","/ɪnˈvælɪdeɪt/","باطل کردن؛ بی‌اعتبار کردن","invalidate a contract","The error may invalidate the agreement."],
+["pass away","phrase","/pæs əˈweɪ/","فوت کردن","pass away peacefully","Her grandfather passed away last year."],
+["payout","noun","/ˈpeɪaʊt/","مبلغ پرداختی؛ غرامت","insurance payout","The family received an insurance payout."],
+["property","noun","/ˈprɑːpərti/","ملک؛ دارایی","own property","They own a property in the city."],
+["leave behind","phrase","/liːv bɪˈhaɪnd/","به‌جا گذاشتن","leave behind a legacy","She left behind valuable memories."],
+["salary","noun","/ˈsæləri/","حقوق؛ دستمزد","annual salary","The job offers a good salary."],
+["prioritization","noun","/praɪˌɔːrətaɪˈzeɪʃən/","اولویت‌بندی","task prioritization","Good prioritization saves time."],
+["ranking by importance","phrase","/ˈræŋkɪŋ baɪ ɪmˈpɔːrtəns/","رتبه‌بندی بر اساس اهمیت","rank by importance","We are ranking the tasks by importance."],
+["increase efficiency","phrase","/ɪnˈkriːs ɪˈfɪʃənsi/","افزایش بهره‌وری","increase work efficiency","Planning can increase efficiency."],
+["job interview","noun","/ˈdʒɑːb ˌɪntərvjuː/","مصاحبه شغلی","have a job interview","I have a job interview tomorrow."],
+["work late","phrase","/wɜːrk leɪt/","تا دیروقت کار کردن","have to work late","Sometimes I have to work late."],
+["the poor","noun phrase","/ðə pʊr/","افراد فقیر؛ قشر فقیر","support the poor","The policy aims to support the poor."],
+["benefit","noun","/ˈbenɪfɪt/","مزیت؛ کمک‌هزینه","social benefits","Some families depend on social benefits."],
+["scrounger","noun","/ˈskraʊndʒər/","سوءاستفاده‌کننده از کمک دیگران (توهین‌آمیز)","label someone a scrounger","The word scrounger is often used in a critical and insulting way."],
+["poor","adjective","/pʊr/","فقیر؛ کم‌درآمد","poor families","Poor families may need financial support."],
+["wealth","noun","/welθ/","ثروت؛ دارایی","national wealth","The country's wealth is not equally distributed."],
+["distributed","verb","/dɪˈstrɪbjətɪd/","توزیع‌شده؛ تقسیم‌شده","be distributed equally","Resources should be distributed fairly."],
+["managed","verb","/ˈmænɪdʒd/","مدیریت‌شده؛ اداره‌شده","be managed by","The service is managed by local authorities."],
+["poor law","noun","/ˌpʊr ˈlɔː/","قانون فقرای انگلستان (قوانین تاریخی حمایت از فقرا)","the Poor Law","The Poor Law shaped the history of welfare in Britain."],
+["needy","adjective","/ˈniːdi/","نیازمند؛ محتاج","needy families","Charities provide food for needy families."],
+["valuable","adjective","/ˈvæljuəbəl/","ارزشمند؛ باارزش؛ سودمند","valuable project","They produced valuable work that goes beyond basic research."],
+["lend","verb","/lend/","قرض دادن؛ امانت دادن","lend money","Can you lend me a pen for a moment?"],
+["borrow","verb","/ˈbɑːroʊ/","قرض گرفتن؛ امانت گرفتن","borrow a book","I borrowed this book from a friend."],
+["spend","verb","/spend/","صرف کردن (زمان یا پول)؛ گذراندن","spend time or money","I try not to spend too much money on unnecessary things."],
+["retired","adjective","/rɪˈtaɪərd/","بازنشسته","be retired","My father is retired now."],
+["gain","verb/noun","/ɡeɪn/","کسب کردن؛ به دست آوردن / سود یا افزایش","gain experience","Working on real projects helps you gain experience."],
+["opportunities","noun","/ˌɑːpərˈtuːnətiz/","فرصت‌ها","new opportunities","Big cities offer many job opportunities."],
+["convenience","noun","/kənˈviːniəns/","راحتی؛ سهولت دسترسی","for convenience","Online services bring a lot of convenience."]
+]
+},
+{
+id:5,
+title:"Society, Welfare, Politics & Community",
+description:"جامعه، رفاه اجتماعی، دولت، سیاست، قوانین و مشارکت جمعی",
+words:[
+["participation","noun","/pɑːrˌtɪsɪˈpeɪʃən/","مشارکت","active participation","Active participation is encouraged."],
+["volunteer","noun","/ˌvɑːlənˈtɪr/","داوطلب","volunteer work","She does volunteer work at weekends."],
+["community","noun","/kəˈmjuːnəti/","جامعه؛ اجتماع","local community","The project helps the local community."],
+["event","noun","/ɪˈvent/","رویداد","social event","The school organised a social event."],
+["audience","noun","/ˈɔːdiəns/","تماشاگران؛ مخاطبان","large audience","The speaker attracted a large audience."],
+["engage","verb","/ɪnˈɡeɪdʒ/","درگیر یا مشارکت دادن","engage in activities","Young people should engage in sports."],
+["contribute","verb","/kənˈtrɪbjuːt/","مشارکت یا کمک کردن","contribute to society","Everyone can contribute to society."],
+["attend","verb","/əˈtend/","حضور یافتن","attend an event","Hundreds of people attended the event."],
+["voluntary","adjective","/ˈvɑːlənteri/","داوطلبانه","voluntary activity","The service is completely voluntary."],
+["Red Cross","proper noun","/ˌred ˈkrɔːs/","صلیب سرخ","the Red Cross","The Red Cross provides help during emergencies."],
+["survey","noun","/ˈsɜːrveɪ/","نظرسنجی؛ بررسی آماری","conduct a survey","A recent survey revealed public concerns."],
+["relying","verb","/rɪˈlaɪɪŋ/","متکی بودن؛ اعتماد کردن","rely on","Many families are relying on public services."],
+["revealed","verb","/rɪˈviːld/","آشکار کرد؛ نشان داد","survey revealed","The survey revealed a serious problem."],
+["faced","verb","/feɪst/","مواجه شد؛ روبه‌رو شد","be faced with","Many communities are faced with difficult choices."],
+["society","noun","/səˈsaɪəti/","جامعه","modern society","Every society has its own challenges."],
+["care","noun","/ker/","مراقبت؛ رسیدگی","social care","Older people may need additional care."],
+["responsibility","noun","/rɪˌspɑːnsəˈbɪləti/","مسئولیت","take responsibility for","The government has a responsibility to protect citizens."],
+["state","noun","/steɪt/","دولت؛ حکومت","the welfare state","The state provides support for vulnerable people."],
+["provision","noun","/prəˈvɪʒən/","تأمین؛ فراهم‌سازی","the provision of services","The provision of healthcare is a major concern."],
+["concern","noun","/kənˈsɜːrn/","نگرانی؛ موضوع مهم","a major concern","Public health is a major concern."],
+["involvement","noun","/ɪnˈvɑːlvmənt/","مشارکت؛ دخالت","community involvement","Community involvement is essential."],
+["providing","verb","/prəˈvaɪdɪŋ/","فراهم کردن؛ ارائه دادن","providing support","The organisation is providing support to families."],
+["official","noun","/əˈfɪʃəl/","مقام رسمی؛ مسئول دولتی","government official","Officials collected information about needy households."],
+["themselves","pronoun","/ðəmˈselvz/","خودشان","help themselves","People should be able to support themselves."],
+["political","adjective","/pəˈlɪtɪkəl/","سیاسی","political decision","Welfare is often a political issue."],
+["approach","noun","/əˈproʊtʃ/","رویکرد؛ شیوه برخورد","a different approach","The country needs a different approach to welfare."],
+["informed by","phrase","/ɪnˈfɔːrmd baɪ/","متأثر از؛ مبتنی بر","be informed by evidence","Public policy should be informed by evidence."],
+["interfere","verb","/ˌɪntərˈfɪr/","دخالت کردن","interfere in","The state should not interfere unnecessarily."],
+["welfare","noun","/ˈwelfer/","رفاه؛ حمایت اجتماعی","welfare system","The welfare system supports people in need."],
+["church","noun","/tʃɜːrtʃ/","کلیسا","the local church","The local church helped poor families."],
+["charitable","adjective","/ˈtʃærətəbəl/","خیریه؛ خیرخواهانه","charitable organisation","A charitable organisation provided food and shelter."],
+["left well alone","phrase","/left wel əˈloʊn/","به حال خود رهاشده؛ بدون دخالت گذاشته‌شده","be left well alone","Some people believed families should be left well alone."],
+["proactive","adjective","/ˌproʊˈæktɪv/","پیش‌دستانه؛ فعالانه","take a proactive approach","The government should take a proactive approach to public health."],
+["witnessed","verb","/ˈwɪtnəst/","شاهد بود؛ از نزدیک دید","witnessed an event","Many people witnessed the celebration."],
+["took place","phrase","/tʊk pleɪs/","برگزار شد؛ رخ داد","the event took place","The match took place last weekend."],
+["putting someone at a disadvantage","phrase","/ˌpʊtɪŋ ˈsʌmwʌn æt ə ˌdɪsədˈvæntɪdʒ/","در موقعیت نامساعد قرار دادن کسی","put someone at a disadvantage","Lack of resources can put students at a disadvantage."],
+["cultures","noun","/ˈkʌltʃərz/","فرهنگ‌ها","different cultures","Travelling helps us understand different cultures."],
+["recognize","verb","/ˈrekəɡnaɪz/","شناختن؛ تشخیص دادن یا به رسمیت شناختن","recognize the problem","It is important to recognize the issue early."]
+]
+},
+{
+id:6,
+title:"Education, Learning & Research",
+description:"تحصیل، دانشگاه، آموزش، پژوهش، علم، آزمون و مهارت‌ها",
+words:[
+["curriculum","noun","/kəˈrɪkjələm/","برنامه درسی","school curriculum","The curriculum includes science and history."],
+["qualification","noun","/ˌkwɑːlɪfɪˈkeɪʃən/","مدرک یا صلاحیت","professional qualification","She has a professional qualification."],
+["assignment","noun","/əˈsaɪnmənt/","تکلیف","complete an assignment","Students must complete the assignment."],
+["lecture","noun","/ˈlektʃər/","سخنرانی؛ کلاس دانشگاه","attend a lecture","I attended a lecture about economics."],
+["academic","adjective","/ˌækəˈdemɪk/","تحصیلی؛ دانشگاهی","academic performance","His academic performance has improved."],
+["compulsory","adjective","/kəmˈpʌlsəri/","اجباری","compulsory subject","Mathematics is a compulsory subject."],
+["optional","adjective","/ˈɑːpʃənəl/","اختیاری","optional course","Students can choose an optional course."],
+["enrol","verb","/ɪnˈroʊl/","ثبت‌نام کردن","enrol in a course","She enrolled in an English course."],
+["assess","verb","/əˈses/","ارزیابی کردن","assess progress","Teachers assess students regularly."],
+["graduate","verb","/ˈɡrædʒueɪt/","فارغ‌التحصیل شدن","graduate from university","He graduated from university last year."],
+["abilities","noun","/əˈbɪlətiz/","توانایی‌ها","personal abilities","The job requires good communication abilities."],
+["experts","noun","/ˈekspɜːrts/","متخصصان","medical experts","Experts discussed the issue."],
+["definition","noun","/ˌdefɪˈnɪʃən/","تعریف","clear definition","Can you give me a clear definition?"],
+["clue","noun","/kluː/","سرنخ","useful clue","The picture gives us a useful clue."],
+["improve","verb","/ɪmˈpruːv/","بهبود دادن؛ بهتر شدن","improve your skills","Practice can improve your English."],
+["experiences","noun","/ɪkˈspɪriənsɪz/","تجربه‌ها","life experiences","Our experiences shape our opinions."],
+["material","noun","/məˈtɪriəl/","ماده؛ مصالح؛ مطالب","study material","The teacher gave us useful study material."],
+["practice","noun/verb","/ˈpræktɪs/","تمرین؛ تمرین کردن","regular practice","Regular practice helps you improve."],
+["skills","noun","/skɪlz/","مهارت‌ها","communication skills","Good communication skills are important."],
+["skill","noun","/skɪl/","مهارت","practical skill","First aid is a useful practical skill."],
+["specialist","noun","/ˈspeʃəlɪst/","متخصص","medical specialist","You may need to see a specialist."],
+["aim","noun / verb","/eɪm/","هدف؛ مقصود / هدف داشتن؛ قصد داشتن","the aim of the research","The aim of our research was to explore how moving home at a young age affected children."],
+["research","noun / verb","/rɪˈsɜːrtʃ/","پژوهش؛ تحقیق / تحقیق کردن","conduct research","Our research team investigated the effects of moving home over ten years."],
+["investigate","verb","/ɪnˈvestɪɡeɪt/","بررسی کردن؛ تحقیق و کاوش دقیق کردن","investigate whether","Researchers investigated whether moving home contributes to developmental problems."],
+["science","noun","/ˈsaɪəns/","علم؛ دانش؛ علوم","environmental science","Science competitions encourage students to solve real-world problems."],
+["competition","noun","/ˌkɑːmpəˈtɪʃən/","مسابقه؛ رقابت","national competition","The competition received entries from undergraduate and postgraduate students."],
+["undergraduate","noun / adjective","/ˌʌndərˈɡrædʒuət/","دانشجوی کارشناسی؛ مقطع کارشناسی","undergraduate students","Both undergraduate and postgraduate students took part in the event."],
+["postgraduate","noun / adjective","/ˌpoʊstˈɡrædʒuət/","دانشجوی تحصیلات تکمیلی (ارشد یا دکتری)","postgraduate research","Postgraduate entries presented in-depth analysis and practical solutions."],
+["entry","noun","/ˈentri/","اثر یا طرح شرکت‌کننده در مسابقه؛ ورود (در متن: entries)","competition entries","The competition received high-quality entries from all over the country."],
+["award","noun / verb","/əˈwɔːrd/","جایزه؛ نشان تقدیر / اعطا کردن جایزه","win an award","The awards recognise innovative projects that solve key problems."],
+["learnt","verb","/lɜːrnt/","یاد گرفت (املای بریتانیایی گذشته learn)","learnt a lot","I learnt many useful expressions this week."],
+["education","noun","/ˌedʒuˈkeɪʃən/","آموزش؛ تحصیلات","higher education","Quality education opens many doors."],
+["scientific","adjective","/ˌsaɪənˈtɪfɪk/","علمی","scientific evidence","The claim is backed by scientific research."]
+]
+},
+{
+id:7,
+title:"Environment, Nature, Cities & Travel",
+description:"محیط زیست، گرمایش زمین، شهرها، زیرساخت‌ها، سفر و مکان‌ها",
+words:[
+["destination","noun","/ˌdestɪˈneɪʃən/","مقصد","popular destination","The island is a popular tourist destination."],
+["journey","noun","/ˈdʒɜːrni/","سفر؛ مسیر","long journey","The journey took several hours."],
+["expedition","noun","/ˌekspəˈdɪʃən/","سفر اکتشافی","scientific expedition","They organised an expedition to the mountains."],
+["accommodation","noun","/əˌkɑːməˈdeɪʃən/","محل اقامت","cheap accommodation","We found comfortable accommodation."],
+["landscape","noun","/ˈlændskeɪp/","منظره؛ چشم‌انداز","beautiful landscape","The region has a beautiful landscape."],
+["challenging","adjective","/ˈtʃælɪndʒɪŋ/","چالش‌برانگیز","challenging experience","Climbing the mountain was challenging."],
+["remote","adjective","/rɪˈmoʊt/","دورافتاده","remote village","They visited a remote village."],
+["explore","verb","/ɪkˈsplɔːr/","کاوش کردن","explore an area","We explored the old city."],
+["encounter","verb","/ɪnˈkaʊntər/","مواجه شدن","encounter difficulties","Travellers may encounter unexpected problems."],
+["venture","verb","/ˈventʃər/","با جسارت وارد شدن","venture into the forest","They ventured into the forest."],
+["population","noun","/ˌpɑːpjəˈleɪʃən/","جمعیت","growing population","The city has a growing population."],
+["suburb","noun","/ˈsʌbɜːrb/","حومه شهر","quiet suburb","They live in a quiet suburb."],
+["district","noun","/ˈdɪstrɪkt/","منطقه؛ ناحیه","business district","The business district is very busy."],
+["infrastructure","noun","/ˈɪnfrəstrʌktʃər/","زیرساخت","urban infrastructure","The city needs better infrastructure."],
+["facility","noun","/fəˈsɪləti/","امکانات","public facilities","The area has excellent public facilities."],
+["congested","adjective","/kənˈdʒestɪd/","پرترافیک؛ شلوغ","congested roads","The roads are often congested."],
+["residential","adjective","/ˌrezɪˈdenʃəl/","مسکونی","residential area","This is a residential area."],
+["urban","adjective","/ˈɜːrbən/","شهری","urban development","Urban development has changed the region."],
+["commute","verb","/kəˈmjuːt/","رفت‌وآمد روزانه کردن","commute to work","Many people commute by train."],
+["inhabit","verb","/ɪnˈhæbɪt/","ساکن بودن","inhabit an area","Many different species inhabit the region."],
+["climate","noun","/ˈklaɪmət/","اقلیم؛ آب‌وهوا","climate change","Climate change affects every continent."],
+["emission","noun","/ɪˈmɪʃən/","انتشار گاز یا مواد","carbon emissions","Carbon emissions must be reduced."],
+["drought","noun","/draʊt/","خشکسالی","severe drought","The region has suffered from severe drought."],
+["flood","noun","/flʌd/","سیل","serious flooding","Heavy rain caused serious flooding."],
+["deforestation","noun","/diːˌfɔːrɪˈsteɪʃən/","جنگل‌زدایی","rapid deforestation","Deforestation destroys natural habitats."],
+["renewable","adjective","/rɪˈnuːəbəl/","تجدیدپذیر","renewable energy","Solar power is a renewable energy source."],
+["sustainable","adjective","/səˈsteɪnəbəl/","پایدار","sustainable development","We need sustainable development."],
+["absorb","verb","/əbˈzɔːrb/","جذب کردن","absorb heat","Oceans absorb large amounts of heat."],
+["melt","verb","/melt/","ذوب شدن","melt rapidly","Glaciers are melting rapidly."],
+["release","verb","/rɪˈliːs/","آزاد کردن؛ منتشر کردن","release gases","Factories release greenhouse gases."],
+["village","noun","/ˈvɪlɪdʒ/","روستا","small village","The village has a strong sense of community."],
+["rapidly","adverb","/ˈræpɪdli/","به‌سرعت؛ تند و سریع","learn rapidly","Children often learn the local language more rapidly than their parents."],
+["surrounding","adjective / preposition","/səˈraʊndɪŋ/","اطراف؛ پیرامونی؛ حاکم بر محیط اطراف","surrounding circumstances","We examined the conditions surrounding moving home for young families."],
+["environmental","adjective","/ɪnˌvaɪrənˈmentəl/","زیست‌محیطی؛ مربوط به محیط زیست","environmental science","Students submitted projects to the National Environmental Science Competition."],
+["grapes","noun","/ɡreɪps/","انگور","sweet grapes","We bought a bunch of fresh grapes."],
+["deserted","adjective","/dɪˈzɜːrtɪd/","متروک؛ خالی از سکنه یا جمعیت","a deserted street","The park was almost deserted early in the morning."],
+["warm and sunny","phrase","/ˌwɔːrm ənd ˈsʌni/","گرم و آفتابی","warm and sunny weather","It was a warm and sunny afternoon."],
+["over","preposition/adverb","/ˈoʊvər/","بالایِ؛ بیش از؛ تمام‌شده","over a year","The project lasted over six months."],
+["lack of","noun phrase","/ˈlæk əv/","کمبودِ؛ فقدانِ","lack of time","A lack of sleep can affect concentration."],
+["environment","noun","/ɪnˈvaɪrənmənt/","محیط زیست؛ محیط اطراف","protect the environment","We should protect the natural environment."],
+["rare","adjective","/rer/","کمیاب؛ نادر","a rare sight","Seeing snow here is quite rare."],
+["less crowded","adjective phrase","/les ˈkraʊdɪd/","خلوت‌تر؛ کم‌جمعیت‌تر","a less crowded area","The residential streets are less crowded at weekends.","منطقه‌ای خلوت‌تر","خیابان‌های مسکونی آخر هفته‌ها خلوت‌ترند."],
+["polluted","adjective","/pəˈluːtɪd/","آلوده","heavily polluted city","The river became polluted after the factories were built.","شهری به‌شدت آلوده","پس از ساخته‌شدن کارخانه‌ها، رودخانه آلوده شد."],
+["crowded","adjective","/ˈkraʊdɪd/","شلوغ؛ پرازدحام","crowded neighbourhood","The neighbourhood is becoming increasingly crowded.","محله‌ای شلوغ","این محله دارد روزبه‌روز شلوغ‌تر می‌شود."],
+["it used to be","phrase","/ɪt ˈjuːst tə biː/","قبلاً این‌طور بود؛ در گذشته ... بود","it used to be quiet","It used to be a quiet village before the new roads were built.","قبلاً آرام بود","پیش از ساخته‌شدن جاده‌های جدید، اینجا روستایی آرام بود."],
+["back in the day","phrase","/bæk ɪn ðə deɪ/","قدیم‌ها؛ در گذشته","back in the day","Back in the day, this area was full of small family shops.","قدیم‌ها","قدیم‌ها این منطقه پر از مغازه‌های کوچک خانوادگی بود."],
+["a far cry from","phrase","/ə fɑːr kraɪ frəm/","بسیار متفاوت از؛ فاصله زیادی داشتن با","a far cry from its former state","The modern district is a far cry from the village it once was.","بسیار متفاوت از وضعیت گذشته‌اش","این منطقهٔ مدرن با روستایی که قبلاً بود بسیار فرق دارد."],
+["urban development","noun phrase","/ˈɜːrbən dɪˈveləpmənt/","توسعه شهری","rapid urban development","Urban development has transformed the old neighbourhood.","توسعهٔ سریع شهری","توسعهٔ شهری محلهٔ قدیمی را دگرگون کرده است."],
+["residential areas","noun phrase","/ˌrezɪˈdenʃəl ˈeriəz/","مناطق مسکونی","quiet residential areas","New residential areas have been built on the edge of the city.","مناطق مسکونی آرام","مناطق مسکونی جدیدی در حاشیهٔ شهر ساخته شده‌اند."],
+["run-down buildings","noun phrase","/ˌrʌn ˈdaʊn ˈbɪldɪŋz/","ساختمان‌های فرسوده و رو به خرابی","renovate run-down buildings","The council plans to renovate the run-down buildings.","ساختمان‌های فرسوده را بازسازی کردن","شورا قصد دارد ساختمان‌های فرسوده را بازسازی کند."],
+["green space","noun phrase","/ˈɡriːn speɪs/","فضای سبز","protect green space","The new plan will preserve green space in the city centre.","از فضای سبز محافظت کردن","طرح جدید فضای سبز مرکز شهر را حفظ خواهد کرد."],
+["a close-knit community","noun phrase","/ə ˌkloʊs ˈnɪt kəˈmjuːnəti/","جامعه یا محله‌ای صمیمی و به‌هم‌پیوسته","live in a close-knit community","People in a close-knit community often help one another.","در جامعه‌ای صمیمی و به‌هم‌پیوسته زندگی کردن","مردمِ یک جامعهٔ صمیمی اغلب به یکدیگر کمک می‌کنند."],
+["undergo major change","verb phrase","/ˌʌndərˈɡoʊ ˌmeɪdʒər ˈtʃeɪndʒ/","دستخوش تغییر اساسی شدن","a city undergoes major change","The city has undergone major change in recent years.","شهری دستخوش تغییر اساسی می‌شود","این شهر در سال‌های اخیر دستخوش تغییرات اساسی شده است."],
+["be replaced by","verb phrase","/bi rɪˈpleɪst baɪ/","با ... جایگزین شدن","be replaced by modern apartments","The old houses were replaced by modern apartment blocks.","با آپارتمان‌های مدرن جایگزین شدن","خانه‌های قدیمی با بلوک‌های آپارتمانی مدرن جایگزین شدند."],
+["lose its charm","verb phrase","/luːz ɪts tʃɑːrm/","جذابیت یا حال‌وهوای خاص خود را از دست دادن","gradually lose its charm","The old town may lose its charm if traditional shops disappear.","به‌تدریج جذابیتش را از دست دادن","اگر مغازه‌های سنتی ناپدید شوند، شهر قدیمی ممکن است جذابیتش را از دست بدهد."],
+["become increasingly crowded","verb phrase","/bɪˈkʌm ɪnˈkriːsɪŋli ˈkraʊdɪd/","به‌طور فزاینده‌ای شلوغ شدن","the city becomes increasingly crowded","The city has become increasingly crowded as more people move there.","شهر به‌طور فزاینده‌ای شلوغ می‌شود","با نقل‌مکان افراد بیشتر به آنجا، شهر روزبه‌روز شلوغ‌تر شده است."],
+["preserve the old character","verb phrase","/prɪˈzɜːrv ði oʊld ˈkærəktər/","حفظ کردن حال‌وهوا و ویژگی‌های قدیمی","preserve the old character of a town","Local residents want to preserve the old character of the neighbourhood.","حفظ حال‌وهوای قدیمی یک شهر","ساکنان محلی می‌خواهند حال‌وهوای قدیمی محله را حفظ کنند."],
+["houseboat","noun","/ˈhaʊsboʊt/","خانه‌قایق؛ قایقی که برای زندگی استفاده می‌شود","live on a houseboat","They live on a houseboat on the river.","روی خانه‌قایق زندگی کردن","آن‌ها روی یک خانه‌قایق در رودخانه زندگی می‌کنند."],
+["permanently","adverb","/ˈpɜːrmənəntli/","به‌طور دائمی","move permanently","They moved permanently to a quieter residential area.","به‌طور دائمی نقل‌مکان کردن","آن‌ها برای همیشه به منطقه‌ای مسکونی و آرام‌تر نقل‌مکان کردند."],
+["privacy","noun","/ˈpraɪvəsi/","حریم خصوصی؛ خلوت شخصی","enjoy some privacy","Living on a houseboat can offer a greater sense of privacy.","از کمی خلوت و حریم خصوصی برخوردار بودن","زندگی در خانه‌قایق می‌تواند حس بیشتری از حریم خصوصی فراهم کند."],
+["surrounded","adjective / verb","/səˈraʊndɪd/","احاطه‌شده؛ محاصره‌شده","be surrounded by green space","The residential area is surrounded by parks and gardens.","با فضای سبز احاطه‌شده بودن","این منطقهٔ مسکونی را پارک‌ها و باغ‌ها احاطه کرده‌اند."],
+["uncomfortable","adjective","/ʌnˈkʌmftəbəl/","ناراحت؛ معذب","feel uncomfortable","Some people feel uncomfortable when a neighbourhood becomes too crowded.","احساس ناراحتی کردن","وقتی محله‌ای بیش از حد شلوغ می‌شود، بعضی‌ها احساس ناراحتی می‌کنند."],
+["since","preposition / conjunction","/sɪns/","از زمانی که؛ از آنجا که","since the redevelopment began","Since the redevelopment began, several old buildings have disappeared.","از زمانی که بازسازی آغاز شد","از وقتی بازسازی شروع شده، چند ساختمان قدیمی ناپدید شده‌اند."],
+["significantly","adverb","/sɪɡˈnɪfɪkəntli/","به‌طور چشمگیر؛ به‌میزان قابل‌توجه","change significantly","The area has changed significantly over the past decade.","به‌طور چشمگیری تغییر کردن","این منطقه در دههٔ گذشته به‌طور چشمگیری تغییر کرده است."]
+]
+},
+{
+id:8,
+title:"Technology, Devices & Everyday Objects",
+description:"فناوری، دستگاه‌ها، قطعات، نرم‌افزار و وسایل کاربردی",
+words:[
+["device","noun","/dɪˈvaɪs/","دستگاه","electronic device","This device is easy to use."],
+["gadget","noun","/ˈɡædʒɪt/","وسیله کوچک کاربردی","useful gadget","This little gadget saves time."],
+["component","noun","/kəmˈpoʊnənt/","قطعه؛ جزء","main component","The battery is an important component."],
+["feature","noun","/ˈfiːtʃər/","ویژگی؛ قابلیت","special feature","The phone has several useful features."],
+["screen","noun","/skriːn/","صفحه نمایش","touch screen","The screen is very bright."],
+["portable","adjective","/ˈpɔːrtəbəl/","قابل حمل","portable computer","I need a portable computer."],
+["compact","adjective","/kəmˈpækt/","جمع‌وجور","compact design","The camera has a compact design."],
+["operate","verb","/ˈɑːpəreɪt/","کار کردن؛ راه‌اندازی کردن","operate a machine","You should learn how to operate the machine."],
+["install","verb","/ɪnˈstɔːl/","نصب کردن","install software","I installed the latest software."],
+["function","noun","/ˈfʌŋkʃən/","عملکرد؛ وظیفه","main function","The main function of this button is to start the device."],
+["equipment","noun","/ɪˈkwɪpmənt/","تجهیزات؛ وسایل","medical equipment","The hospital needs modern medical equipment."],
+["workout time","noun phrase","/ˈwɜːrkaʊt taɪm/","زمان تمرین یا ورزش","my workout time","Evening is my favourite workout time."]
+]
+},
+{
+id:9,
+title:"Graphs, Change, Comparison & Cause-Effect",
+description:"نمودارها، روند تغییرات، مقایسه و شباهت، علت و معلول و پیامدها",
+words:[
+["graph","noun","/ɡræf/","نمودار","line graph","The graph shows changes over time."],
+["chart","noun","/tʃɑːrt/","نمودار؛ جدول تصویری","bar chart","The bar chart compares five countries."],
+["axis","noun","/ˈæksɪs/","محور","vertical axis","The vertical axis shows population."],
+["figure","noun","/ˈfɪɡjər/","عدد؛ رقم","annual figures","The figures increased in 2020."],
+["proportion","noun","/prəˈpɔːrʃən/","نسبت؛ سهم","large proportion","A large proportion of students passed."],
+["segment","noun","/ˈseɡmənt/","بخش؛ قسمت","small segment","The smallest segment represents transport."],
+["illustrate","verb","/ˈɪləstreɪt/","نشان دادن؛ توضیح تصویری دادن","illustrate a trend","The diagram illustrates the process."],
+["indicate","verb","/ˈɪndɪkeɪt/","نشان دادن","indicate a change","The figures indicate a slight increase."],
+["horizontal","adjective","/ˌhɔːrɪˈzɑːntəl/","افقی","horizontal line","The years appear on the horizontal axis."],
+["vertical","adjective","/ˈvɜːrtɪkəl/","عمودی","vertical axis","The vertical axis shows the total."],
+["increase","verb","/ɪnˈkriːs/","افزایش یافتن","increase significantly","Sales increased significantly."],
+["decrease","verb","/dɪˈkriːs/","کاهش یافتن","decrease gradually","The number decreased gradually."],
+["fluctuate","verb","/ˈflʌktʃueɪt/","نوسان داشتن","fluctuate considerably","Prices fluctuated throughout the year."],
+["decline","verb","/dɪˈklaɪn/","افت کردن","decline steadily","The population declined steadily."],
+["peak","verb","/piːk/","به اوج رسیدن","peak at","The figure peaked at 80 percent."],
+["remain","verb","/rɪˈmeɪn/","باقی ماندن","remain stable","The rate remained stable."],
+["dramatic","adjective","/drəˈmætɪk/","چشمگیر؛ شدید","dramatic increase","There was a dramatic increase."],
+["gradual","adjective","/ˈɡrædʒuəl/","تدریجی","gradual decline","The chart shows a gradual decline."],
+["steady","adjective","/ˈstedi/","ثابت و پیوسته","steady growth","The company experienced steady growth."],
+["approximately","adverb","/əˈprɑːksɪmətli/","تقریباً","approximately 50 percent","Approximately half of the group agreed."],
+["similarity","noun","/ˌsɪməˈlærəti/","شباهت","similarity between","There is a clear similarity between them."],
+["difference","noun","/ˈdɪfərəns/","تفاوت","significant difference","There is a significant difference."],
+["contrast","noun","/ˈkɑːntræst/","تضاد؛ تفاوت","sharp contrast","There is a sharp contrast between the results."],
+["comparison","noun","/kəmˈpærɪsən/","مقایسه","make a comparison","The comparison reveals an important difference."],
+["whereas","conjunction","/ˌwerˈæz/","در حالی که","whereas others","Some prefer cities, whereas others prefer villages."],
+["likewise","adverb","/ˈlaɪkwaɪz/","به همین ترتیب","likewise important","The second factor is likewise important."],
+["resemble","verb","/rɪˈzembəl/","شبیه بودن","closely resemble","The two buildings closely resemble each other."],
+["differ","verb","/ˈdɪfər/","متفاوت بودن","differ significantly","The results differ significantly."],
+["equivalent","adjective","/ɪˈkwɪvələnt/","معادل؛ برابر","roughly equivalent","The two amounts are roughly equivalent."],
+["identical","adjective","/aɪˈdentɪkəl/","کاملاً یکسان","identical results","The experiments produced identical results."],
+["cause","noun","/kɔːz/","علت","main cause","The main cause is still unknown."],
+["effect","noun","/ɪˈfekt/","اثر؛ نتیجه","negative effect","Pollution has a negative effect on health."],
+["consequence","noun","/ˈkɑːnsɪkwens/","پیامد","serious consequence","This decision may have serious consequences."],
+["factor","noun","/ˈfæktər/","عامل","contributing factor","Cost is an important factor."],
+["impact","noun","/ˈɪmpækt/","تأثیر","significant impact","Technology has a significant impact on education."],
+["result","noun","/rɪˈzʌlt/","نتیجه","direct result","This is a direct result of the policy."],
+["lead to","verb","/liːd tuː/","منجر شدن به","lead to problems","Poor planning can lead to problems."],
+["result in","verb","/rɪˈzʌlt ɪn/","سبب شدن","result in failure","The mistake resulted in failure."],
+["contribute to","verb","/kənˈtrɪbjuːt tuː/","کمک کردن به ایجاد چیزی","contribute to growth","Education contributes to economic growth."],
+["therefore","adverb","/ˈðerfɔːr/","بنابراین","therefore necessary","The road is closed; therefore, we must wait."],
+["consequently","adverb","/ˈkɑːnsəkwentli/","در نتیجه","consequently, the","Consequently, fewer people applied."],
+["less","determiner/adverb","/les/","کمتر","less time","I have less free time this week."],
+["once","adverb","/wʌns/","یک‌بار؛ زمانی که","once a week","We meet once a week."],
+["same","adjective","/seɪm/","یکسان؛ همان","the same as","We have the same opinion."],
+["similar to","phrase","/ˈsɪmələr tuː/","مشابهِ","be similar to","This design is similar to the old one."],
+["causes","noun/verb","/ˈkɔːzɪz/","علت‌ها؛ باعث می‌شود","main causes","Stress causes problems for some people."],
+["different","adjective","/ˈdɪfərənt/","متفاوت؛ مختلف","different from","The situation is different in each society."],
+["great influence","noun phrase","/ˌɡreɪt ˈɪnfluəns/","تأثیر زیاد یا عمیق","have a great influence","Early experiences have a great influence on us."],
+["many advantages","noun phrase","/ˌmeni ədˈvæntɪdʒɪz/","مزایای فراوان","have many advantages","Learning a second language has many advantages."],
+["close range","noun phrase","/ˌkloʊs ˈreɪndʒ/","از فاصله نزدیک","at close range","You can observe the details at close range."],
+["future","noun/adjective","/ˈfjuːtʃər/","آینده","in the future","We need to plan carefully for the future."],
+["explosive","adjective","/ɪkˈsploʊsɪv/","انفجاری؛ بسیار سریع و شدید","explosive growth","There has been explosive growth in digital tools."],
+["expand","verb","/ɪkˈspænd/","گسترش دادن؛ توسعه یافتن","expand vocabulary","Reading helps me expand my vocabulary."],
+["busier","adjective","/ˈbɪziər/","مشغول‌تر؛ شلوغ‌تر","busier schedules","Modern life has become busier for most people."],
+["similar","adjective","/ˈsɪmələr/","مشابه؛ شبیه","very similar","Their views are quite similar."],
+["interests","noun","/ˈɪntrəsts/","علایق؛ علایق مشترک","shared interests","Good friends often share similar interests."],
+["happier","adjective","/ˈhæpiər/","خوشحال‌تر؛ شادتر","feel happier","People often feel happier when they stay active."]
+]
+},
+{
+id:10,
+title:"Argumentation, Ideas, Problems & Logic",
+description:"استدلال، اقناع، ایده‌ها، دیدگاه‌ها، ارزیابی، مشکلات و راه‌حل‌ها",
+words:[
+["prevent","verb","/prɪˈvent/","جلوگیری کردن","prevent disease","Exercise may help prevent illness."],
+["persuade","verb","/pərˈsweɪd/","متقاعد کردن","persuade someone","She persuaded him to join the team."],
+["convince","verb","/kənˈvɪns/","قانع کردن","convince someone","The evidence convinced the jury."],
+["argument","noun","/ˈɑːrɡjəmənt/","استدلال؛ بحث","strong argument","He presented a strong argument."],
+["evidence","noun","/ˈevɪdəns/","مدرک؛ شواهد","clear evidence","There is clear evidence of improvement."],
+["claim","noun","/kleɪm/","ادعا","make a claim","The report makes an important claim."],
+["assert","verb","/əˈsɜːrt/","با قاطعیت بیان کردن","assert an opinion","She asserted that the plan would work."],
+["imply","verb","/ɪmˈplaɪ/","تلویحاً رساندن","imply that","His words imply that he disagrees."],
+["justify","verb","/ˈdʒʌstɪfaɪ/","توجیه کردن","justify a decision","Can you justify this decision?"],
+["compelling","adjective","/kəmˈpelɪŋ/","قانع‌کننده؛ بسیار متقاعدکننده","compelling evidence","The lawyer presented compelling evidence."],
+["biased","adjective","/ˈbaɪəst/","جانبدارانه","biased opinion","The article gives a biased opinion."],
+["problem","noun","/ˈprɑːbləm/","مشکل","serious problem","Traffic is a serious problem."],
+["obstacle","noun","/ˈɑːbstəkəl/","مانع","major obstacle","Lack of money is a major obstacle."],
+["difficulty","noun","/ˈdɪfɪkəlti/","دشواری","face difficulties","Small businesses face many difficulties."],
+["dilemma","noun","/dɪˈlemə/","دوراهی دشوار","ethical dilemma","The manager faced an ethical dilemma."],
+["damage","noun","/ˈdæmɪdʒ/","آسیب","environmental damage","The storm caused serious damage."],
+["solve","verb","/sɑːlv/","حل کردن","solve a problem","We need to solve this problem."],
+["overcome","verb","/ˌoʊvərˈkʌm/","غلبه کردن","overcome difficulties","She managed to overcome many difficulties."],
+["tackle","verb","/ˈtækəl/","رسیدگی کردن به","tackle an issue","The government must tackle unemployment."],
+["effective","adjective","/ɪˈfektɪv/","مؤثر","effective solution","We need an effective solution."],
+["concept","noun","/ˈkɑːnsept/","مفهوم","basic concept","The basic concept is easy to understand."],
+["notion","noun","/ˈnoʊʃən/","تصور؛ ایده","common notion","This is a common notion."],
+["theory","noun","/ˈθɪri/","نظریه","scientific theory","The theory has been widely discussed."],
+["assumption","noun","/əˈsʌmpʃən/","فرض","false assumption","The argument is based on a false assumption."],
+["perspective","noun","/pərˈspektɪv/","دیدگاه","different perspective","We should consider a different perspective."],
+["valid","adjective","/ˈvælɪd/","معتبر","valid argument","She made a valid argument."],
+["credible","adjective","/ˈkredəbəl/","قابل اعتماد","credible source","Always use a credible source."],
+["speculate","verb","/ˈspekjəleɪt/","حدس و گمان زدن","speculate about","Experts continue to speculate about the cause."],
+["evaluate","verb","/ɪˈvæljueɪt/","ارزیابی کردن","evaluate an idea","We need to evaluate the idea carefully."],
+["situation","noun","/ˌsɪtʃuˈeɪʃən/","وضعیت؛ موقعیت","difficult situation","We need to understand the situation."],
+["value","noun/verb","/ˈvæljuː/","ارزش؛ ارزش قائل شدن","personal values","Honesty is an important value."],
+["decisions","noun","/dɪˈsɪʒənz/","تصمیم‌ها","make decisions","We have to make important decisions."],
+["logic","noun","/ˈlɑːdʒɪk/","منطق","use logic","Try to use logic when you make a decision."],
+["main reason","phrase","/ˌmeɪn ˈriːzən/","دلیل اصلی","the main reason for","The main reason for the delay was bad weather."],
+["most common","phrase","/ˌmoʊst ˈkɑːmən/","رایج‌ترین؛ شایع‌ترین","the most common cause","Falls are one of the most common causes of injury."],
+["potentially","adverb","/pəˈtenʃəli/","بالقوه؛ احتمالاً","potentially dangerous","This situation is potentially dangerous."],
+["include","verb","/ɪnˈkluːd/","شامل بودن؛ دربرگرفتن","include a range of","The report includes several important factors."],
+["whether","conjunction","/ˈweðər/","آیا؛ اینکه","whether or not","It is unclear whether the plan will work."],
+["vary","verb","/ˈveri/","متفاوت بودن؛ تغییر کردن","vary from place to place","Living conditions vary from one region to another."],
+["be seen as","phrase","/bi siːn æz/","تلقی شدن به‌عنوان؛ دیده شدن به‌عنوان","be seen as a responsibility","Healthcare is often seen as a basic right."],
+["principally","adverb","/ˈprɪnsəpli/","عمدتاً؛ اساساً","principally responsible","The service is principally funded by the state."],
+["prime","adjective","/praɪm/","اصلی؛ مهم‌ترین","prime responsibility","The prime responsibility lies with the government."],
+["inevitable","adjective","/ɪnˈevɪtəbəl/","اجتناب‌ناپذیر","inevitable consequence","Some changes are an inevitable part of life."],
+["response","noun","/rɪˈspɑːns/","واکنش؛ پاسخ","in response to","The government acted in response to public concern."],
+["according to","phrase","/əˈkɔːrdɪŋ tuː/","طبقِ؛ بر اساسِ","according to the report","According to the report, poverty has increased."],
+["dominant","adjective","/ˈdɑːmɪnənt/","غالب؛ مسلط","dominant view","The dominant view is that support should be available to all."],
+["priority","noun","/praɪˈɔːrəti/","اولویت","top priority","Healthcare should be a top priority."],
+["context","noun","/ˈkɑːntekst/","زمینه؛ بافت؛ موقعیت یا بستر","different contexts","They act as language brokers in a number of different contexts such as banks and schools."],
+["such as","phrase","/sʌtʃ æz/","مانندِ؛ نظیرِ؛ از جمله (برای دادن مثال)","in contexts such as","They help in daily places such as shops, doctors' offices, and police stations."],
+["among many others","phrase","/əˈmʌŋ ˈmeni ˈʌðərz/","در میان بسیاری از موارد دیگر؛ از جمله موارد متعدد دیگر","among many others","They help in schools, banks, and housing offices, among many others."],
+["beyond","preposition / adverb","/bɪˈjɑːnd/","فراتر از؛ آن‌سوتر از؛ بیش از","go beyond","Good projects go beyond theory and offer real-world solutions."],
+["solution","noun","/səˈluːʃən/","راه‌حل؛ پاسخ مسئله (در متن: solutions)","practical solutions","Researchers aim to develop solutions for key environmental problems."],
+["while","conjunction / noun","/waɪl/","در حالی که؛ در همان زمان که / مدت کوتاه","while one ... another","While blue is popular as a colour, it is rarely appealing in food."],
+["popular","adjective","/ˈpɑːpjələr/","محبوب؛ پرطرفدار؛ رایج در میان مردم","widely popular","Blue is one of the most popular colours in design and fashion."],
+["if you ask me","phrase","/ɪf juː æsk miː/","اگر نظر من را بخواهی","if you ask me,","If you ask me, practice is the key."],
+["in my view","phrase","/ɪn maɪ vjuː/","به نظر من؛ از دیدگاه من","in my view,","In my view, this approach is more practical."],
+["i would argue that","phrase","/aɪ wʊd ˈɑːrɡjuː ðæt/","من استدلال می‌کنم که؛ به نظر من","I would argue that","I would argue that consistency matters most."],
+["i would say","phrase","/aɪ wʊd seɪ/","من می‌گویم؛ می‌توان گفت","I would say that","I would say it depends on the situation."],
+["strongly believe that","phrase","/ˌstrɔːŋli bɪˈliːv ðæt/","شدیداً معتقدم که","strongly believe that","I strongly believe that honesty builds trust."],
+["as far as i'm concerned","phrase","/æz fɑːr æz aɪm kənˈsɜːrnd/","تا جایی که به من مربوط است؛ به نظر من","as far as I'm concerned,","As far as I'm concerned, that rule is fair."],
+["i'm against","phrase","/aɪm əˈɡenst/","من مخالفِ ... هستم","I'm against it","I'm against making attendance optional."],
+["i'm in favour of","phrase","/aɪm ɪn ˈfeɪvər əv/","من موافقِ ... هستم (املای بریتانیایی favour)","I'm in favour of","I'm in favour of practical learning."],
+["blood is thicker than water","idiom","/blʌd ɪz ˈθɪkər ðæn ˈwɔːtər/","خون از آب غلیظ‌تر است (اهمیت روابط خانوادگی)","blood is thicker than water","People often say that blood is thicker than water."],
+["proverb","noun","/ˈprɑːvɜːrb/","ضرب‌المثل","a well-known proverb","That is a common proverb about family ties."],
+["suggest","verb","/səˈdʒest/","پیشنهاد دادن؛ مطرح کردن","suggest an idea","I suggest starting with a short review."]
+]
+},
+{
+id:11,
+title:"Linking Words, Adverbs & General Expressions",
+description:"عبارات ربطی، قیدهای شدت و تاکید و واژگان عمومی پرکاربرد",
+words:[
+["firstly","adverb","/ˈfɜːrstli/","اولاً؛ در ابتدا","firstly, consider","Firstly, we should consider the cost."],
+["moreover","adverb","/mɔːrˈoʊvər/","علاوه بر این","moreover, it is","Moreover, the plan is affordable."],
+["furthermore","adverb","/ˌfɜːrðərˈmɔːr/","علاوه بر آن","furthermore, research","Furthermore, research supports this view."],
+["however","adverb","/haʊˈevər/","با این حال","however, this","However, the situation remains difficult."],
+["nevertheless","adverb","/ˌnevərðəˈles/","با وجود این","nevertheless important","Nevertheless, the benefits are clear."],
+["although","conjunction","/ɔːlˈðoʊ/","اگرچه","although it seems","Although it is expensive, it is useful."],
+["in addition","phrase","/ɪn əˈdɪʃən/","علاوه بر این","in addition to","In addition, the service is free."],
+["in conclusion","phrase","/ɪn kənˈkluːʒən/","در نتیجه‌گیری","in conclusion,","In conclusion, action is necessary."],
+["clearly","adverb","/ˈklɪrli/","به‌وضوح","clearly demonstrate","The results clearly demonstrate the problem."],
+["obviously","adverb","/ˈɑːbviəsli/","بدیهی است","obviously important","This is obviously an important issue."],
+["particularly","adverb","/pərˈtɪkjələrli/","به‌خصوص","particularly useful","This method is particularly useful."],
+["relatively","adverb","/ˈrelətɪvli/","نسبتاً","relatively cheap","The service is relatively cheap."],
+["extremely","adverb","/ɪkˈstriːmli/","بسیار؛ فوق‌العاده","extremely difficult","The examination was extremely difficult."],
+["slightly","adverb","/ˈslaɪtli/","اندکی","slightly different","The second result is slightly different."],
+["undoubtedly","adverb","/ʌnˈdaʊtɪdli/","بدون شک","undoubtedly important","Education is undoubtedly important."],
+["apparently","adverb","/əˈpærəntli/","ظاهراً","apparently successful","The project was apparently successful."],
+["presumably","adverb","/prɪˈzuːməbli/","احتمالاً؛ ظاهراً","presumably because","He was presumably tired."],
+["fortunately","adverb","/ˈfɔːrtʃənətli/","خوشبختانه","fortunately, no","Fortunately, nobody was injured."],
+["considerable","adjective","/kənˈsɪdərəbəl/","قابل توجه","considerable amount","The project requires considerable investment."],
+["substantial","adjective","/səbˈstænʃəl/","قابل ملاحظه؛ چشمگیر","substantial increase","There was a substantial increase in sales."],
+["marginal","adjective","/ˈmɑːrdʒɪnəl/","جزئی؛ اندک","marginal difference","There was only a marginal difference."],
+["slight","adjective","/slaɪt/","اندک","slight improvement","The patient showed a slight improvement."],
+["significant","adjective","/sɪɡˈnɪfɪkənt/","مهم؛ قابل توجه","significant change","The study found a significant change."],
+["virtually","adverb","/ˈvɜːrtʃuəli/","تقریباً؛ عملاً","virtually impossible","Completing the task was virtually impossible."],
+["entirely","adverb","/ɪnˈtaɪərli/","کاملاً","entirely different","The two situations are entirely different."],
+["merely","adverb","/ˈmɪrli/","صرفاً؛ فقط","merely a suggestion","It was merely a suggestion."],
+["undeniably","adverb","/ˌʌndɪˈnaɪəbli/","انکارناپذیر","undeniably important","This is undeniably important."],
+["previous","adjective","/ˈpriːviəs/","قبلی؛ پیشین","the previous year","I met her at my previous job."],
+["have you","phrase","/hæv juː/","آیا تا به حال...؟","Have you ever...?","Have you ever visited another country?"],
+["apart","adverb","/əˈpɑːrt/","جدا؛ دور از هم","live apart","The two brothers live apart."],
+["separate","adjective","/ˈsepərət/","جدا؛ مجزا","separate rooms","They have separate bedrooms."],
+["ages","noun","/ˈeɪdʒɪz/","مدت خیلی طولانی (محاوره‌ای)","for ages","I haven't seen him for ages."],
+["wet","adjective","/wet/","خیس؛ مرطوب","get wet","My shoes got wet in the rain."],
+["heard","verb","/hɜːrd/","شنید؛ گذشته hear","have you heard","Have you heard the news?"],
+["getting late","phrase","/ˌɡetɪŋ ˈleɪt/","دیر وقت شدن","it's getting late","It's getting late, so we should go."],
+["worse","adjective/adverb","/wɜːrs/","بدتر","get worse","The weather is getting worse."],
+["worst","adjective/adverb","/wɜːrst/","بدترین؛ از همه بدتر","the worst experience","That was the worst day of my week."],
+["look for","phrase","/lʊk fɔːr/","دنبال چیزی گشتن","look for a job","I am looking for a new job."],
+["have found","phrase","/hæv faʊnd/","پیدا کرده‌ام؛ پیدا کرده‌ایم","have found a solution","We have found a solution."],
+["think about","phrase","/θɪŋk əˈbaʊt/","به چیزی فکر کردن","think about a problem","I need to think about your suggestion."],
+["too much","phrase","/tuː ˈmʌtʃ/","بیش از حد؛ خیلی زیاد","too much time","Do not spend too much time on one question."],
+["right","adjective/adverb","/raɪt/","درست؛ صحیح؛ سمت راست","the right answer","I think this is the right answer."],
+["a lot","phrase","/ə ˈlɑːt/","زیاد؛ مقدار زیادی","a lot of time","I practise a lot."],
+["wear","verb","/wer/","پوشیدن؛ به تن داشتن","wear a jacket","I usually wear comfortable clothes."],
+["nearly","adverb","/ˈnɪrli/","تقریباً؛ نزدیک به","nearly all","Nearly all the students passed the exam."],
+["appear","verb","/əˈpɪr/","به نظر رسیدن؛ ظاهر شدن","appear to be","The situation appears to be improving."],
+["through","preposition","/θruː/","از طریق؛ به‌وسیله","through local services","Support is provided through local organisations."],
+["whole","adjective","/hoʊl/","کل؛ تمام","the whole community","The whole community benefited from the project."],
+["collect","verb","/kəˈlekt/","جمع‌آوری کردن","collect information","Officials collected information from local households."],
+["century","noun","/ˈsentʃəri/","قرن؛ سده","the nineteenth century","The policy changed during the nineteenth century."],
+["since","conjunction / preposition","/sɪns/","از زمانی که؛ از آنجا که؛ چون","since last year; since it happened","Since the policy changed, the situation has improved."],
+["interrupt","verb","/ˌɪntəˈrʌpt/","قطع کردن؛ وسط حرف یا کار کسی پریدن؛ وقفه‌ای ایجاد کردن","interrupt someone","Please do not interrupt the speaker while they are explaining the process."],
+["affect","verb","/əˈfekt/","تأثیر گذاشتن بر؛ تحت تأثیر قرار دادن (در متن: affected)","negatively affect","Moving home at a young age can affect the development of preschool children."],
+["development","noun","/dɪˈveləpmənt/","رشد؛ پیشرفت؛ تحول؛ توسعه","child development","Early experiences play a major role in a child's development."],
+["condition","noun","/kənˈdɪʃən/","شرایط؛ وضعیت؛ حالت (در متن: conditions)","living conditions","The conditions surrounding a move can influence how children adapt."],
+["indeed","adverb","/ɪnˈdiːd/","در واقع؛ به‌راستی؛ حتی","or indeed","It is not clear whether the move itself, or indeed the stress around it, causes issues."],
+["excellent","adjective","/ˈeksələnt/","عالی؛ فوق‌العاده؛ برجسته","excellent entries","The judges reviewed many excellent projects from across the country."],
+["wide range","noun phrase","/waɪd reɪndʒ/","طیف گسترده؛ تنوع زیاد","a wide range of","The submitted projects covered a wide range of environmental topics."],
+["specific","adjective","/spəˈsɪfɪk/","مشخص؛ دقیق؛ خاص","specific details","Can you give me a more specific example?"],
+["quite","adverb","/kwaɪt/","کاملاً؛ نسبتاً؛ تا حدی","quite good","The result was quite impressive."],
+["tedious","adjective","/ˈtiːdiəs/","خسته‌کننده و یکنواخت","a tedious task","Filling out long forms can be tedious."],
+["that","pronoun/conjunction","/ðæt/","آن؛ که","that is why","That is why I wanted to share it."],
+["i have caused","phrase","/aɪ hæv kɔːzd/","من باعث شده‌ام / سبب شده‌ام","have caused problems","I hope I haven't caused any trouble."],
+["almost","adverb","/ˈɔːlmoʊst/","تقریباً؛ نزدیک به","almost every day","I check my notes almost every day."],
+["fine","adjective/adverb","/faɪn/","خوب؛ مناسب؛ قابل قبول","sounds fine","That sounds fine to me."],
+["never seem","phrase","/ˈnevər siːm/","هرگز به نظر نمی‌رسند","never seem to","Some people never seem to run out of energy."],
+["stood up","verb","/stʊd ʌp/","بلند شد؛ ایستاد (گذشته stand up)","stood up to speak","She stood up and answered the question."],
+["though","conjunction/adverb","/ðoʊ/","هرچند؛ با این حال","even though","It was raining, though we still went out."],
+["already","adverb","/ɔːlˈredi/","از قبل؛ همین الان هم","already finished","I have already reviewed those words."],
+["keeping","verb","/ˈkiːpɪŋ/","نگه داشتن؛ حفظ کردن","keeping in touch","Keeping in touch with friends takes effort."],
+["letters","noun","/ˈletərz/","نامه‌ها؛ حروف","write letters","People used to write letters more often."],
+["fell","verb","/fel/","افتاد؛ کاهش یافت (گذشته fall)","fell behind","I fell behind with my reading last week."],
+["often","adverb","/ˈɔːfən/","اغلب؛ زیاد","very often","I don't eat out very often."],
+["exciting","adjective","/ɪkˈsaɪtɪŋ/","هیجان‌انگیز","an exciting opportunity","Starting a new project is exciting."],
+["during this stage","phrase","/ˈdʒʊrɪŋ ðɪs steɪdʒ/","در طول این مرحله","during this stage","During this stage, habits form quickly."],
+["will not","verb phrase","/wɪl nɑːt/","نخواهد / نخواهند","will not happen","That will not be a problem."],
+["seems","verb","/siːmz/","به نظر می‌رسد","it seems","It seems like a good idea."],
+["could","modal verb","/kʊd/","می‌توانست؛ ممکن بود","could be","This could make a big difference."],
+["i was born","phrase","/aɪ wəz bɔːrn/","من به دنیا آمدم","I was born in","I was born in Tehran."],
+["nowadays","adverb","/ˈnaʊədeɪz/","امروزه؛ این روزها","nowadays, people","Nowadays, many tasks are done online."],
+["they","pronoun","/ðeɪ/","آن‌ها","they say","They say practice makes perfect."],
+["definitely","adverb","/ˈdefɪnətli/","قطعاً؛ حتماً","definitely agree","I definitely want to finish this list."],
+["generally","adverb","/ˈdʒenərəli/","عموماً؛ به طور کلی","generally speaking","Generally, I prefer simple explanations."]
+]
+}
+];
+
+let currentUnit = 1;
+let currentWords = [];
+let quizQuestions = [];
+let quizIndex = 0;
+let score = 0;
+let answered = false;
+let mixedQuiz = false;
+
+// وضعیت هر واژه در مرورگر ذخیره می‌شود و در صورت تنظیم، با فضای ابری همگام می‌شود.
+let wordStatus = JSON.parse(localStorage.getItem("ieltsWordStatus") || "{}");
+const cloudConfig = window.PTE_CLOUD_CONFIG || {};
+const cloudUrl = (cloudConfig.url || "").replace(/\/+$/, "");
+const cloudAnonKey = cloudConfig.anonKey || "";
+let cloudSyncReady = false;
+
+// سازگاری با نسخه قبلی که فقط فهرست لغات یادگرفته‌شده را ذخیره می‌کرد.
+try {
+  const oldLearned = JSON.parse(localStorage.getItem("ieltsLearned") || "[]");
+  oldLearned.forEach(word => {
+    if (!wordStatus[word]) wordStatus[word] = "learned";
+  });
+} catch(e) {}
+
+
+function showBackupMessage(msg){
+  const el = document.getElementById("backupStatus");
+  if(el) el.textContent = msg;
+}
+
+function showCloudMessage(msg){
+  const el = document.getElementById("cloudStatus");
+  if(el) el.textContent = msg;
+}
+
+function cloudHeaders(extra = {}){
+  return {
+    apikey: cloudAnonKey,
+    Authorization: `Bearer ${cloudAnonKey}`,
+    "Content-Type": "application/json",
+    ...extra
+  };
+}
+
+async function saveAllStatusesToCloud(){
+  const rows = Object.entries(wordStatus)
+    .filter(([, status]) => status === "learned" || status === "practice")
+    .map(([word, status]) => ({word, status}));
+  if(!rows.length) return;
+
+  const response = await fetch(`${cloudUrl}/rest/v1/word_progress?on_conflict=word`, {
+    method: "POST",
+    headers: cloudHeaders({Prefer: "resolution=merge-duplicates,return=minimal"}),
+    body: JSON.stringify(rows)
+  });
+  if(!response.ok) throw new Error(`Cloud save failed (${response.status})`);
+}
+
+async function saveWordStatusToCloud(word, status){
+  if(!cloudSyncReady) return;
+  try {
+    if(status){
+      const response = await fetch(`${cloudUrl}/rest/v1/word_progress?on_conflict=word`, {
+        method: "POST",
+        headers: cloudHeaders({Prefer: "resolution=merge-duplicates,return=minimal"}),
+        body: JSON.stringify([{word, status}])
+      });
+      if(!response.ok) throw new Error(`Cloud save failed (${response.status})`);
+    }else{
+      const response = await fetch(
+        `${cloudUrl}/rest/v1/word_progress?word=eq.${encodeURIComponent(word)}`,
+        {method: "DELETE", headers: cloudHeaders({Prefer: "return=minimal"})}
+      );
+      if(!response.ok) throw new Error(`Cloud delete failed (${response.status})`);
+    }
+    showCloudMessage("تغییر در فضای ابری ذخیره شد و برای همه قابل‌مشاهده است.");
+  } catch(error) {
+    showCloudMessage("ذخیره ابری انجام نشد؛ تغییر فعلاً فقط در این مرورگر ذخیره است. اتصال را بررسی کنید.");
+    console.error(error);
+  }
+}
+
+async function initializeCloudSync(){
+  if(!cloudUrl || !cloudAnonKey){
+    showCloudMessage("همگام‌سازی ابری هنوز راه‌اندازی نشده؛ فعلاً تغییرات فقط در این مرورگر ذخیره می‌شوند.");
+    return;
+  }
+  try {
+    const response = await fetch(`${cloudUrl}/rest/v1/word_progress?select=word,status`, {
+      headers: cloudHeaders()
+    });
+    if(!response.ok) throw new Error(`Cloud load failed (${response.status})`);
+    const rows = await response.json();
+    cloudSyncReady = true;
+
+    if(rows.length){
+      wordStatus = Object.fromEntries(rows
+        .filter(row => row.status === "learned" || row.status === "practice")
+        .map(row => [row.word, row.status]));
+      localStorage.setItem("ieltsWordStatus", JSON.stringify(wordStatus));
+      localStorage.setItem("ieltsLearned", JSON.stringify(
+        Object.keys(wordStatus).filter(word => wordStatus[word] === "learned")
+      ));
+      showCloudMessage("وضعیت مشترک از فضای ابری بارگذاری شد.");
+    }else if(Object.keys(wordStatus).length){
+      await saveAllStatusesToCloud();
+      showCloudMessage("پیشرفت این مرورگر برای اولین بار به فضای ابری منتقل شد.");
+    }else{
+      showCloudMessage("همگام‌سازی ابری فعال است؛ تغییرات برای همه ذخیره می‌شوند.");
+    }
+  } catch(error) {
+    cloudSyncReady = false;
+    showCloudMessage("اتصال به فضای ابری ناموفق بود؛ تغییرات فقط در این مرورگر ذخیره می‌شوند.");
+    console.error(error);
+  }
+}
+
+function saveProgressNow(){
+  saveStatuses();
+  if(cloudSyncReady){
+    saveAllStatusesToCloud()
+      .then(() => showCloudMessage("پیشرفت در فضای ابری ذخیره شد و برای همه قابل‌مشاهده است."))
+      .catch(error => {
+        showCloudMessage("ذخیره ابری ناموفق بود؛ تغییرات فعلاً فقط در این مرورگر ذخیره است.");
+        console.error(error);
+      });
+  }
+  const learnedCount = Object.values(wordStatus).filter(s => s === "learned").length;
+  const practiceCount = Object.values(wordStatus).filter(s => s === "practice").length;
+  showBackupMessage(`پیشرفت ذخیره شد (${learnedCount} یادگرفته‌شده، ${practiceCount} نیازمند تمرین).`);
+}
+
+function exportBackup(){
+  const payload = {
+    app: "Collins Vocabulary for PTE",
+    version: "unified-v2",
+    exportedAt: new Date().toISOString(),
+    wordStatus: wordStatus,
+    learned: Object.keys(wordStatus).filter(w => wordStatus[w] === "learned"),
+    practice: Object.keys(wordStatus).filter(w => wordStatus[w] === "practice")
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ielts-vocabulary-progress-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showBackupMessage("فایل پشتیبان حافظه دانلود شد.");
+}
+
+function triggerImportBackup(){
+  const input = document.getElementById("backupFileInput");
+  if(input){
+    input.value = "";
+    input.click();
+  }
+}
+
+function importBackup(event){
+  const file = event && event.target && event.target.files && event.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      const data = JSON.parse(e.target.result);
+      let importedCount = 0;
+
+      if(data && typeof data.wordStatus === "object" && data.wordStatus !== null){
+        Object.entries(data.wordStatus).forEach(([w, st]) => {
+          if(st === "learned" || st === "practice"){
+            wordStatus[w] = st;
+            importedCount++;
+          }
+        });
+      }
+      if(Array.isArray(data.learned)){
+        data.learned.forEach(w => {
+          if(!wordStatus[w]){
+            wordStatus[w] = "learned";
+            importedCount++;
+          }
+        });
+      }
+      if(Array.isArray(data.practice)){
+        data.practice.forEach(w => {
+          if(!wordStatus[w]){
+            wordStatus[w] = "practice";
+            importedCount++;
+          }
+        });
+      }
+
+      saveStatuses();
+      if(cloudSyncReady){
+        saveAllStatusesToCloud().catch(error => {
+          showCloudMessage("ذخیره ابری ناموفق بود؛ تغییرات فعلاً فقط در این مرورگر ذخیره است.");
+          console.error(error);
+        });
+      }
+      renderWords();
+      showBackupMessage(`حافظه بازیابی و یکپارچه شد (${importedCount} وضعیت اعمال شد).`);
+    } catch(err) {
+      showBackupMessage("فایل پشتیبان معتبر نیست.");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function saveStatuses(){
+  localStorage.setItem("ieltsWordStatus",JSON.stringify(wordStatus));
+  localStorage.setItem("ieltsLearned",JSON.stringify(
+    Object.keys(wordStatus).filter(word => wordStatus[word] === "learned")
+  ));
+  updateProgress();
+  renderPracticeList();
+renderCountries();
+showTab('words');
+}
+
+function allWords(){
+  return units.filter(u=>u.words.length).flatMap(u=>u.words.map(w=>({...wordObject(w),unit:u.id})));
+}
+
+// پخش تلفظ با صدای انگلیسی آمریکایی مرورگر
+function speakWord(word){
+  if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+    alert("مرورگر شما از پخش گفتار پشتیبانی نمی‌کند.");
+    return;
+  }
+
+  // اگر تلفظ قبلی هنوز در حال پخش است، متوقفش کن.
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-US";
+  utterance.rate = 0.88;
+  utterance.pitch = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+  const americanVoice = voices.find(v => /^en-US$/i.test(v.lang))
+    || voices.find(v => /^en[-_]US/i.test(v.lang));
+
+  if(americanVoice){
+    utterance.voice = americanVoice;
+  }
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function wordObject(w){
+  const translation=window.PTE_FA_TRANSLATIONS?.[`${w[0]}|${w[4]}`] || [];
+  return {
+    word:w[0],pos:w[1],pron:w[2],meaning:w[3],
+    collocation:w[4],example:w[5],
+    collocationMeaning:w[6] || translation[0] || "",
+    exampleMeaning:w[7] || translation[1] || ""
+  };
+}
+
+document.addEventListener("input", event=>{
+  const input=event.target.closest(".spelling-input");
+  if(!input) return;
+
+  const answer=input.closest(".word-card").querySelector(".word-title").textContent
+    .trim().replace(/\s+/g," ").toLocaleLowerCase();
+  const typed=input.value.trim().replace(/\s+/g," ").toLocaleLowerCase();
+  input.classList.toggle("correct", typed !== "" && typed === answer);
+  input.classList.toggle("incorrect", typed !== "" && typed !== answer);
+  if(typed) input.setAttribute("aria-invalid", typed === answer ? "false" : "true");
+  else input.removeAttribute("aria-invalid");
+});
+
+function updateProgress(){
+  const total=allWords().length;
+  const count=Object.values(wordStatus).filter(status => status === "learned").length;
+  document.getElementById("progressText").textContent=
+    count+" لغت از "+total+" لغت یاد گرفته شده";
+  document.getElementById("progressBar").style.width=
+    (total ? count/total*100 : 0)+"%";
+}
+
+function renderUnits(){
+  const box=document.getElementById("unitList");
+  box.innerHTML="";
+  units.forEach(u=>{
+    const b=document.createElement("button");
+    b.className="unit-btn"+(u.id===currentUnit?" active":"");
+    b.textContent="دسته "+u.id+" - "+u.title;
+    b.onclick=()=>selectUnit(u.id);
+    box.appendChild(b);
+  });
+}
+
+function selectUnit(id){
+  currentUnit=id;
+  renderUnits();
+  const u=units.find(x=>x.id===id);
+  const catObj = units.find(x => x.id === id);
+  document.getElementById("unitTitle").textContent=
+    "دسته "+u.id+" - "+u.title;
+  document.getElementById("unitDescription").textContent=u.description;
+  document.getElementById("search").value="";
+  renderWords();
+}
+
+function renderWords(){
+  const u=units.find(x=>x.id===currentUnit);
+  const box=document.getElementById("wordList");
+  box.innerHTML="";
+  let words=u.words.map(wordObject);
+
+  if(u.id===10){
+    words=units.filter(x=>x.id>=1&&x.id<=9).flatMap(x=>x.words.map(wordObject));
+  }
+  if(u.id===20){
+    words=units.filter(x=>x.id>=11&&x.id<=19).flatMap(x=>x.words.map(wordObject));
+  }
+
+  const q=document.getElementById("search").value.trim().toLowerCase();
+
+  if(q){
+    words=allWords().filter(w=>
+      w.word.toLowerCase().includes(q) ||
+      w.meaning.toLowerCase().includes(q) ||
+      w.collocation.toLowerCase().includes(q)
+    );
+  }
+
+  if(words.length===0){
+    box.innerHTML="<p>برای این بخش لغتی پیدا نشد.</p>";
+    return;
+  }
+
+  words.forEach(w=>{
+    const status=wordStatus[w.word] || "";
+    const card=document.createElement("div");
+    card.className="word-card"+(status==="learned"?" learned":"");
+
+    card.innerHTML=`
+      <div class="word-heading">
+        <div class="word-title">${w.word}</div>
+        <button type="button" class="pronunciation-btn"
+          data-word="${w.word}"
+          aria-label="Play American pronunciation of ${w.word}"
+          title="Play American pronunciation"
+          onclick="speakWord(this.dataset.word)">🔊</button>
+      </div>
+      <input class="spelling-input" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" aria-label="Type the English word ${w.word}"
+        placeholder="کلمهٔ انگلیسی را اینجا تایپ کنید">
+      <div class="pron">${w.pron}</div>
+      <p><span class="label">نقش دستوری:</span> ${w.pos}</p>
+      <p class="meaning">${w.meaning}</p>
+      <p><span class="label">Collocation:</span>
+      <span dir="ltr">${w.collocation}</span></p>
+      ${w.collocationMeaning ? `<p class="translation"><span class="label">معنی:</span> ${w.collocationMeaning}</p>` : ""}
+      <div class="example">${w.example}</div>
+      ${w.exampleMeaning ? `<p class="translation"><span class="label">ترجمه:</span> ${w.exampleMeaning}</p>` : ""}
+      <div class="word-status">
+        <button class="status-learned ${status==="learned"?"active":""}"
+          onclick="setWordStatus('${w.word.replace(/'/g,"\\'")}','learned')">یاد گرفتم</button>
+        <button class="status-practice ${status==="practice"?"active":""}"
+          onclick="setWordStatus('${w.word.replace(/'/g,"\\'")}','practice')">نیاز به تمرین دارم</button>
+      </div>
+    `;
+    box.appendChild(card);
+  });
+}
+
+function setWordStatus(word,status){
+  if(status) wordStatus[word]=status;
+  else delete wordStatus[word];
+  saveStatuses();
+  saveWordStatusToCloud(word, status);
+  renderWords();
+}
+
+function renderPracticeList(){
+  const list=document.getElementById("practiceList");
+  const summary=document.getElementById("practiceSummary");
+  if(!list || !summary) return;
+
+  const entries=allWords().filter(w=>wordStatus[w.word]==="practice");
+  summary.textContent=`تعداد کلمات نیازمند تمرین: ${entries.length}`;
+  if(!entries.length){
+    list.innerHTML="<p class='small'>هنوز کلمه‌ای برای تمرین انتخاب نکرده‌اید.</p>";
+    return;
+  }
+
+  const grouped={};
+  entries.forEach(w=>{
+    if(!grouped[w.unit]) grouped[w.unit]=[];
+    grouped[w.unit].push(w);
+  });
+
+  list.innerHTML=Object.entries(grouped).map(([unit,words])=>
+    `<h3 class="practice-unit-title">${(units.find(x=>String(x.id)===String(unit))?.title) || ("دسته "+unit)}</h3>` + words.map(w=>`
+      <div class="word-card practice-word-card">
+        <div class="word-heading">
+          <div class="word-title">${w.word}</div>
+          <button type="button" class="pronunciation-btn" data-word="${w.word}"
+            aria-label="Play American pronunciation of ${w.word}"
+            title="Play American pronunciation" onclick="speakWord(this.dataset.word)">🔊</button>
+        </div>
+        <input class="spelling-input" type="text" autocomplete="off" autocapitalize="off"
+          spellcheck="false" aria-label="Type the English word ${w.word}"
+          placeholder="کلمهٔ انگلیسی را اینجا تایپ کنید">
+        <div class="pron">${w.pron}</div>
+        <p><span class="label">نقش دستوری:</span> ${w.pos}</p>
+        <p class="meaning">${w.meaning}</p>
+        <p><span class="label">Collocation:</span> <span dir="ltr">${w.collocation}</span></p>
+        ${w.collocationMeaning ? `<p class="translation"><span class="label">معنی:</span> ${w.collocationMeaning}</p>` : ""}
+        <div class="example">${w.example}</div>
+        ${w.exampleMeaning ? `<p class="translation"><span class="label">ترجمه:</span> ${w.exampleMeaning}</p>` : ""}
+        <div class="word-status">
+          <button class="status-learned" onclick="setWordStatus('${w.word.replace(/'/g,"\\'")}','learned')">یاد گرفتم</button>
+          <button class="status-practice active" onclick="setWordStatus('${w.word.replace(/'/g,"\\'")}','')">حذف از فهرست تمرین</button>
+        </div>
+      </div>
+    `).join("")
+  ).join("");
+}
+
+
+const countryRegions = [{"id": "europe", "title": "Europe", "faTitle": "اروپا", "description": "کشورهای اروپایی به ترتیب از بزرگ‌ترین و کلیدی‌ترین کشورها تا کوچک‌ترین کشورها", "countries": [["Russia", "روسیه", "/ˈrʌʃə/"], ["Germany", "آلمان", "/ˈdʒɜːrməni/"], ["United Kingdom", "بریتانیا (انگلستان)", "/juːˌnaɪtɪd ˈkɪŋdəm/"], ["France", "فرانسه", "/fræns/"], ["Italy", "ایتالیا", "/ˈɪtəli/"], ["Spain", "اسپانیا", "/speɪn/"], ["Ukraine", "اوکراین", "/juːˈkreɪn/"], ["Poland", "لهستان", "/ˈpoʊlənd/"], ["Romania", "رومانی", "/roʊˈmeɪniə/"], ["Netherlands", "هلند", "/ˈneðərləndz/"], ["Belgium", "بلژیک", "/ˈbeldʒəm/"], ["Sweden", "سوئد", "/ˈswiːdən/"], ["Czech Republic", "جمهوری چک", "/ˌtʃek rɪˈpʌblɪk/"], ["Greece", "یونان", "/ɡriːs/"], ["Portugal", "پرتغال", "/ˈpɔːrtʃəɡəl/"], ["Hungary", "مجارستان", "/ˈhʌŋɡəri/"], ["Austria", "اتریش", "/ˈɔːstriə/"], ["Belarus", "بلاروس", "/ˌbeləˈruːs/"], ["Switzerland", "سوئیس", "/ˈswɪtsərlənd/"], ["Bulgaria", "بلغارستان", "/bʌlˈɡeriə/"], ["Serbia", "صربستان", "/ˈsɜːrbiə/"], ["Denmark", "دانمارک", "/ˈdenmɑːrk/"], ["Finland", "فنلاند", "/ˈfɪnlənd/"], ["Slovakia", "اسلواکی", "/sloʊˈvækiə/"], ["Norway", "نروژ", "/ˈnɔːrweɪ/"], ["Ireland", "ایرلند", "/ˈaɪərlənd/"], ["Croatia", "کرواسی", "/kroʊˈeɪʃə/"], ["Moldova", "مولداوی", "/mɑːlˈdoʊvə/"], ["Bosnia and Herzegovina", "بوسنی و هرزگوین", "/ˌbɑːzniə ənd ˌhɜːrtsəɡoʊˈviːnə/"], ["Albania", "آلبانی", "/ælˈbeɪniə/"], ["Lithuania", "لیتوانی", "/ˌlɪθuˈeɪniə/"], ["North Macedonia", "مقدونیه شمالی", "/ˌnɔːrθ ˌmæsɪˈdoʊniə/"], ["Slovenia", "اسلوونی", "/sloʊˈviːniə/"], ["Latvia", "لتونی", "/ˈlætviə/"], ["Kosovo", "کوزوو", "/ˈkoʊsəvoʊ/"], ["Estonia", "استونی", "/eˈstoʊniə/"], ["Cyprus", "قبرس", "/ˈsaɪprəs/"], ["Luxembourg", "لوکزامبورگ", "/ˈlʌksəmbɜːrɡ/"], ["Montenegro", "مونته‌نگرو", "/ˌmɑːntɪˈniːɡroʊ/"], ["Malta", "مالت", "/ˈmɔːltə/"], ["Iceland", "ایسلند", "/ˈaɪslənd/"], ["Andorra", "آندورا", "/ænˈdɔːrə/"], ["Liechtenstein", "لیختن‌اشتاین", "/ˈlɪktənstaɪn/"], ["Monaco", "موناکو", "/ˈmɑːnəkoʊ/"], ["San Marino", "سان مارینو", "/ˌsæn məˈriːnoʊ/"], ["Vatican City", "واتیکان", "/ˈvætɪkən ˈsɪti/"]]}, {"id": "americas", "title": "Americas (North, Central & South)", "faTitle": "قاره آمریکا (شمالی، مرکزی و جنوبی)", "description": "کشورهای قاره آمریکا از بزرگ‌ترین و پرجمعیت‌ترین کشورها تا کوچک‌ترین کشورهای جزیره‌ای", "countries": [["United States", "ایالات متحده آمریکا", "/juːˌnaɪtɪd ˈsteɪts/"], ["Brazil", "برزیل", "/brəˈzɪl/"], ["Mexico", "مکزیک", "/ˈmeksɪkoʊ/"], ["Canada", "کانادا", "/ˈkænədə/"], ["Colombia", "کلمبیا", "/kəˈlʌmbiə/"], ["Argentina", "آرژانتین", "/ˌɑːrdʒənˈtiːnə/"], ["Peru", "پرو", "/pəˈruː/"], ["Venezuela", "ونزوئلا", "/ˌvenəˈzweɪlə/"], ["Chile", "شیلی", "/ˈtʃɪli/"], ["Guatemala", "گواتمالا", "/ˌɡwɑːtəˈmɑːlə/"], ["Ecuador", "اکوادور", "/ˈekwədɔːr/"], ["Bolivia", "بولیوی", "/bəˈlɪviə/"], ["Haiti", "هائیتی", "/ˈheɪti/"], ["Dominican Republic", "جمهوری دومینیکن", "/dəˌmɪnɪkən rɪˈpʌblɪk/"], ["Cuba", "کوبا", "/ˈkjuːbə/"], ["Honduras", "هندوراس", "/hɑːnˈdʊrəs/"], ["Paraguay", "پاراگوئه", "/ˈpærəɡwaɪ/"], ["Nicaragua", "نیکاراگوئه", "/ˌnɪkəˈrɑːɡwə/"], ["El Salvador", "السالوادور", "/el ˈsælvədɔːr/"], ["Costa Rica", "کاستاریکا", "/ˌkɑːstə ˈriːkə/"], ["Panama", "پاناما", "/ˈpænəmɑː/"], ["Uruguay", "اروگوئه", "/ˈjʊrəɡwaɪ/"], ["Jamaica", "جامائیکا", "/dʒəˈmeɪkə/"], ["Trinidad and Tobago", "ترینیداد و توباگو", "/ˌtrɪnɪdæd ənd təˈbeɪɡoʊ/"], ["Guyana", "گویان", "/ɡaɪˈænə/"], ["Suriname", "سورینام", "/ˈsʊrɪnɑːm/"], ["Belize", "بلیز", "/bəˈliːz/"], ["Bahamas", "باهاما", "/bəˈhɑːməz/"], ["Barbados", "باربادوس", "/bɑːrˈbeɪdoʊs/"], ["Saint Lucia", "سنت لوسیا", "/seɪnt ˈluːʃə/"], ["Grenada", "گرنادا", "/ɡrəˈneɪdə/"], ["Saint Vincent and the Grenadines", "سنت وینسنت و گرنادین‌ها", "/seɪnt ˌvɪnsənt ənd ðə ˌɡrenəˈdiːnz/"], ["Antigua and Barbuda", "آنتیگوا و باربودا", "/ænˌtiːɡə ənd bɑːrˈbjuːdə/"], ["Dominica", "دومینیکا", "/ˌdɑːmɪˈniːkə/"], ["Saint Kitts and Nevis", "سنت کیتس و نویس", "/seɪnt ˌkɪts ənd ˈniːvɪs/"]]}, {"id": "asia", "title": "Asia", "faTitle": "آسیا", "description": "کشورهای آسیایی از بزرگ‌ترین قدرت‌ها و پرجمعیت‌ترین کشورها تا کوچک‌ترین کشورها", "countries": [["China", "چین", "/ˈtʃaɪnə/"], ["India", "هند", "/ˈɪndiə/"], ["Indonesia", "اندونزی", "/ˌɪndəˈniːʒə/"], ["Japan", "ژاپن", "/dʒəˈpæn/"], ["Pakistan", "پاکستان", "/ˈpækɪstæn/"], ["Bangladesh", "بنگلادش", "/ˌbæŋɡləˈdeʃ/"], ["South Korea", "کره جنوبی", "/ˌsaʊθ kəˈriːə/"], ["Turkey", "ترکیه", "/ˈtɜːrki/"], ["Iran", "ایران", "/ɪˈrɑːn/"], ["Saudi Arabia", "عربستان سعودی", "/ˌsaʊdi əˈreɪbiə/"], ["Vietnam", "ویتنام", "/ˌviːetˈnɑːm/"], ["Philippines", "فیلیپین", "/ˈfɪlɪpiːnz/"], ["Thailand", "تایلند", "/ˈtaɪlænd/"], ["Myanmar", "میانمار", "/ˈmjɑːnmɑːr/"], ["Iraq", "عراق", "/ɪˈrɑːk/"], ["Afghanistan", "افغانستان", "/æfˈɡænɪstæn/"], ["Malaysia", "مالزی", "/məˈleɪʒə/"], ["Uzbekistan", "ازبکستان", "/ʊzˌbekɪˈstæn/"], ["Yemen", "یمن", "/ˈjemən/"], ["Nepal", "نپال", "/nəˈpɔːl/"], ["North Korea", "کره شمالی", "/ˌnɔːrθ kəˈriːə/"], ["Taiwan", "تایوان", "/ˌtaɪˈwɑːn/"], ["Syria", "سوریه", "/ˈsɪriə/"], ["Sri Lanka", "سری‌لانکا", "/ˌsriː ˈlɑːŋkə/"], ["Kazakhstan", "قزاقستان", "/ˌkæzækˈstæn/"], ["Cambodia", "کامبوج", "/kæmˈboʊdiə/"], ["Jordan", "اردن", "/ˈdʒɔːrdən/"], ["Azerbaijan", "آذربایجان", "/ˌæzərbaɪˈdʒɑːn/"], ["United Arab Emirates", "امارات متحده عربی", "/juːˌnaɪtɪd ˌærəb ˈemɪrəts/"], ["Tajikistan", "تاجیکستان", "/tɑːˈdʒiːkɪstæn/"], ["Israel", "اسرائیل", "/ˈɪzreɪəl/"], ["Laos", "لائوس", "/laʊs/"], ["Kyrgyzstan", "قرقیزستان", "/ˈkɪrɡɪstæn/"], ["Turkmenistan", "ترکمنستان", "/tɜːrkˈmenɪstæn/"], ["Singapore", "سنگاپور", "/ˈsɪŋəpɔːr/"], ["Lebanon", "لبنان", "/ˈlebənɑːn/"], ["Palestine", "فلسطین", "/ˈpælɪstaɪn/"], ["Oman", "عمان", "/oʊˈmɑːn/"], ["Kuwait", "کویت", "/kʊˈweɪt/"], ["Georgia", "گرجستان", "/ˈdʒɔːrdʒə/"], ["Mongolia", "مغولستان", "/mɑːŋˈɡoʊliə/"], ["Armenia", "ارمنستان", "/ɑːrˈmiːniə/"], ["Qatar", "قطر", "/ˈkætɑːr/"], ["Bahrain", "بحرین", "/bɑːˈreɪn/"], ["Timor-Leste", "تیمور شرقی", "/ˌtiːmɔːr ˈlesteɪ/"], ["Bhutan", "بوتان", "/buːˈtɑːn/"], ["Maldives", "مالدیو", "/ˈmɔːldiːvz/"], ["Brunei", "برونئی", "/bruːˈnaɪ/"]]}, {"id": "africa", "title": "Africa", "faTitle": "آفریقا", "description": "کشورهای آفریقایی از بزرگ‌ترین و پرجمعیت‌ترین کشورها تا کوچک‌ترین کشورها", "countries": [["Nigeria", "نیجریه", "/naɪˈdʒɪriə/"], ["Ethiopia", "اتیوپی", "/ˌiːθiˈoʊpiə/"], ["Egypt", "مصر", "/ˈiːdʒɪpt/"], ["Democratic Republic of the Congo", "جمهوری دموکراتیک کنگو", "/ˌdeməˌkrætɪk rɪˌpʌblɪk əv ðə ˈkɑːŋɡoʊ/"], ["South Africa", "آفریقای جنوبی", "/ˌsaʊθ ˈæfrɪkə/"], ["Tanzania", "تانزانیا", "/ˌtænzəˈniːə/"], ["Kenya", "کنیا", "/ˈkenjə/"], ["Uganda", "اوگاندا", "/juːˈɡændə/"], ["Sudan", "سودان", "/suːˈdæn/"], ["Algeria", "الجزایر", "/ælˈdʒɪriə/"], ["Morocco", "مراکش", "/məˈrɑːkoʊ/"], ["Angola", "آنگولا", "/æŋˈɡoʊlə/"], ["Ghana", "غنا", "/ˈɡɑːnə/"], ["Mozambique", "موزامبیک", "/ˌmoʊzæmˈbiːk/"], ["Madagascar", "ماداگاسکار", "/ˌmædəˈɡæskər/"], ["Ivory Coast", "ساحل عاج", "/ˌaɪvəri ˈkoʊst/"], ["Cameroon", "کامرون", "/ˌkæməˈruːn/"], ["Niger", "نیجر", "/niːˈʒer/"], ["Mali", "مالی", "/ˈmɑːli/"], ["Burkina Faso", "بورکینافاسو", "/bʊrˌkiːnə ˈfɑːsoʊ/"], ["Malawi", "مالاوی", "/məˈlɑːwi/"], ["Zambia", "زامبیا", "/ˈzæmbiə/"], ["Chad", "چاد", "/tʃæd/"], ["Somalia", "سومالی", "/soʊˈmɑːliə/"], ["Senegal", "سنگال", "/ˌsenɪˈɡɔːl/"], ["Zimbabwe", "زیمبابوه", "/zɪmˈbɑːbweɪ/"], ["Guinea", "گینه", "/ˈɡɪni/"], ["Rwanda", "رواندا", "/ruˈɑːndə/"], ["Benin", "بنین", "/bəˈniːn/"], ["Burundi", "بوروندی", "/bəˈrʊndi/"], ["Tunisia", "تونس", "/tuːˈniːʒə/"], ["South Sudan", "سودان جنوبی", "/ˌsaʊθ suːˈdæn/"], ["Togo", "توگو", "/ˈtoʊɡoʊ/"], ["Sierra Leone", "سیرالئون", "/siˌerə liˈoʊn/"], ["Libya", "لیبی", "/ˈlɪbiə/"], ["Republic of the Congo", "جمهوری کنگو", "/rɪˌpʌblɪk əv ðə ˈkɑːŋɡoʊ/"], ["Central African Republic", "جمهوری آفریقای مرکزی", "/ˌsentrəl ˌæfrɪkən rɪˈpʌblɪk/"], ["Liberia", "لیبریا", "/laɪˈbɪriə/"], ["Mauritania", "موریتانی", "/ˌmɔːrɪˈteɪniə/"], ["Eritrea", "اریتره", "/ˌerɪˈtriːə/"], ["Namibia", "نامیبیا", "/nəˈmɪbiə/"], ["Gambia", "گامبیا", "/ˈɡæmbiə/"], ["Botswana", "بوتسوانا", "/bɑːtˈswɑːnə/"], ["Gabon", "گابن", "/ɡəˈbɑːn/"], ["Lesotho", "لسوتو", "/ləˈsoʊθoʊ/"], ["Guinea-Bissau", "گینه بیسائو", "/ˌɡɪni bɪˈsaʊ/"], ["Equatorial Guinea", "گینه استوایی", "/ˌekwəˌtɔːriəl ˈɡɪni/"], ["Mauritius", "موریس", "/mɔːˈrɪʃəs/"], ["Eswatini", "اسواتینی", "/ˌeswɑːˈtiːni/"], ["Djibouti", "جیبوتی", "/dʒɪˈbuːti/"], ["Comoros", "کومور", "/ˈkɑːməroʊz/"], ["Cabo Verde", "کیپ ورد", "/ˌkɑːboʊ ˈvɜːrdeɪ/"], ["Sao Tome and Principe", "سائوتومه و پرنسیپ", "/ˌsaʊ təˈmeɪ ənd ˈprɪnsɪpə/"], ["Seychelles", "سیشل", "/seɪˈʃelz/"]]}, {"id": "oceania", "title": "Australia & Oceania", "faTitle": "استرالیا و اقیانوسیه", "description": "کشورهای قاره اقیانوسیه از بزرگ‌ترین تا کوچک‌ترین کشورهای جزیره‌ای", "countries": [["Australia", "استرالیا", "/ɔːˈstreɪliə/"], ["Papua New Guinea", "پاپوآ گینه نو", "/ˌpæpuə ˌnjuː ˈɡɪni/"], ["New Zealand", "نیوزیلند", "/ˌnjuː ˈziːlənd/"], ["Fiji", "فیجی", "/ˈfiːdʒi/"], ["Solomon Islands", "جزایر سلیمان", "/ˈsɑːləmən ˈaɪləndz/"], ["Vanuatu", "وانواتو", "/ˌvɑːnuˈɑːtuː/"], ["Samoa", "ساموآ", "/səˈmoʊə/"], ["Kiribati", "کیریباتی", "/ˌkɪrɪˈbɑːti/"], ["Micronesia", "میکرونزی", "/ˌmaɪkrəˈniːʒə/"], ["Tonga", "تونگا", "/ˈtɑːŋɡə/"], ["Marshall Islands", "جزایر مارشال", "/ˈmɑːrʃəl ˈaɪləndz/"], ["Palau", "پالائو", "/pəˈlaʊ/"], ["Nauru", "نائورو", "/nɑːˈuːruː/"], ["Tuvalu", "تووالو", "/tuːˈvɑːluː/"]]}];
+let currentRegion = "all";
+
+function selectRegion(regionId){
+  currentRegion = regionId;
+  renderRegionButtons();
+  renderCountries();
+}
+
+function renderRegionButtons(){
+  const box = document.getElementById("regionButtons");
+  if(!box) return;
+  const totalAll = countryRegions.reduce((acc, r) => acc + r.countries.length, 0);
+  const items = [
+    { id: "all", label: `همه قاره‌ها (${totalAll} کشور)` },
+    ...countryRegions.map(r => ({ id: r.id, label: `${r.faTitle} - ${r.title} (${r.countries.length})` }))
+  ];
+  box.innerHTML = items.map(it => `
+    <button type="button" class="unit-btn ${currentRegion === it.id ? "active" : ""}"
+      onclick="selectRegion('${it.id}')">${it.label}</button>
+  `).join("");
+}
+
+function renderCountries(){
+  const box = document.getElementById("countriesList");
+  const summary = document.getElementById("countrySummary");
+  if(!box) return;
+  renderRegionButtons();
+
+  const q = (document.getElementById("countrySearch")?.value || "").trim().toLowerCase();
+  const targetRegions = (q || currentRegion === "all")
+    ? countryRegions
+    : countryRegions.filter(r => r.id === currentRegion);
+
+  let shownCount = 0;
+  const totalAll = countryRegions.reduce((acc, r) => acc + r.countries.length, 0);
+
+  const sectionsHtml = targetRegions.map(reg => {
+    const filtered = reg.countries
+      .map((c, idx) => ({ rank: idx + 1, en: c[0], fa: c[1], ipa: c[2] }))
+      .filter(c => !q || c.en.toLowerCase().includes(q) || c.fa.includes(q));
+
+    if(!filtered.length) return "";
+    shownCount += filtered.length;
+
+    const cards = filtered.map(c => `
+      <div class="word-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="word-heading">
+            <div class="word-title" style="font-size:18px">${c.en}</div>
+            <button type="button" class="pronunciation-btn"
+              data-word="${c.en}"
+              aria-label="Play American pronunciation of ${c.en}"
+              title="Play American pronunciation"
+              onclick="speakWord(this.dataset.word)">🔊</button>
+          </div>
+          <div class="pron">${c.ipa}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <span class="meaning">${c.fa}</span>
+          <span class="small">#${c.rank}</span>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div style="margin-top:18px">
+        <h3 style="margin-bottom:4px;color:#1e3a8a">${reg.faTitle} — ${reg.title} (${filtered.length} کشور)</h3>
+        <p class="small" style="margin-top:0">${reg.description}</p>
+        <div class="unit-grid">${cards}</div>
+      </div>
+    `;
+  }).join("");
+
+  if(summary){
+    summary.textContent = `تعداد کشورهای نمایش‌داده‌شده: ${shownCount} از ${totalAll} کشور`;
+  }
+
+  box.innerHTML = sectionsHtml || "<p class='small'>کشوری با این نام پیدا نشد.</p>";
+}
+
+function showTab(tab){
+  const isWords = tab === "words";
+  const isPractice = tab === "practice";
+  const isCountries = tab === "countries";
+
+  document.getElementById("wordsView").classList.toggle("hidden", !isWords);
+  document.getElementById("practicePanel").classList.toggle("hidden", !isPractice);
+  document.getElementById("countriesPanel").classList.toggle("hidden", !isCountries);
+
+  document.getElementById("wordsTab").classList.toggle("active", isWords);
+  document.getElementById("practiceTab").classList.toggle("active", isPractice);
+  document.getElementById("countriesTab").classList.toggle("active", isCountries);
+
+  if(isPractice) renderPracticeList();
+  if(isCountries) renderCountries();
+}
+
+function goToWord(word,unitId){
+  selectUnit(unitId);
+  document.getElementById("search").value=word;
+  renderWords();
+}
+
+function showAllWords(){
+  document.getElementById("search").value="";
+  renderWords();
+}
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-.5);
+}
+
+function startQuiz(){
+  const u=units.find(x=>x.id===currentUnit);
+  let words=u.words.map(wordObject);
+
+  if(u.id===10){
+    words=units.filter(x=>x.id>=1&&x.id<=9).flatMap(x=>x.words.map(wordObject));
+  }
+  if(u.id===20){
+    words=units.filter(x=>x.id>=11&&x.id<=19).flatMap(x=>x.words.map(wordObject));
+  }
+
+  createQuiz(words,"آزمون دسته "+u.id+" - "+u.title,false);
+}
+
+function startMixedQuiz(){
+  createQuiz(allWords(),"آزمون ترکیبی تمام دسته‌ها",true);
+}
+
+function createQuiz(words,title,isMixed){
+  if(words.length<4){
+    alert("تعداد لغات برای آزمون کافی نیست.");
+    return;
+  }
+
+  mixedQuiz=isMixed;
+  currentWords=shuffle([...words]).slice(0,10);
+  quizQuestions=currentWords.map(w=>{
+    const others=shuffle(words.filter(x=>x.word!==w.word)).slice(0,3);
+    const options=shuffle([w,...others]);
+    return {word:w,options:options};
+  });
+
+  quizIndex=0;
+  score=0;
+  answered=false;
+
+  document.getElementById("quizTitle").textContent=title;
+  document.getElementById("quizArea").style.display="block";
+  document.getElementById("result").textContent="";
+  document.getElementById("nextBtn").classList.add("hidden");
+  showQuestion();
+  document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+  answered=false;
+  const q=quizQuestions[quizIndex];
+
+  document.getElementById("questionNumber").textContent=
+    "سؤال "+(quizIndex+1)+" از "+quizQuestions.length;
+
+  document.getElementById("question").textContent=
+    "معنی کلمه "+q.word.word+" چیست؟";
+
+  document.getElementById("feedback").textContent="";
+  document.getElementById("options").innerHTML="";
+
+  q.options.forEach(opt=>{
+    const b=document.createElement("button");
+    b.className="quiz-option";
+    b.textContent=opt.meaning;
+    b.onclick=()=>answerQuestion(opt,b);
+    document.getElementById("options").appendChild(b);
+  });
+
+  document.getElementById("nextBtn").classList.add("hidden");
+}
+
+function answerQuestion(opt,button){
+  if(answered)return;
+  answered=true;
+
+  const correct=quizQuestions[quizIndex].word;
+
+  if(opt.word===correct.word){
+    score++;
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent="آفرین! پاسخ درست است.";
+  }else{
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent=
+      "پاسخ درست: "+correct.meaning+" ("+correct.word+")";
+  }
+
+  document.querySelectorAll(".quiz-option").forEach(b=>{
+    b.disabled=true;
+    const text=b.textContent;
+    if(text===correct.meaning)b.classList.add("correct");
+  });
+
+  document.getElementById("nextBtn").classList.remove("hidden");
+  document.getElementById("nextBtn").textContent=
+    quizIndex===quizQuestions.length-1?"نمایش نتیجه":"سؤال بعدی";
+}
+
+function nextQuestion(){
+  if(!answered)return;
+
+  quizIndex++;
+
+  if(quizIndex>=quizQuestions.length){
+    document.getElementById("question").textContent="آزمون تمام شد!";
+    document.getElementById("questionNumber").textContent="";
+    document.getElementById("options").innerHTML="";
+    document.getElementById("feedback").textContent="";
+    document.getElementById("nextBtn").classList.add("hidden");
+
+    const percent=Math.round(score/quizQuestions.length*100);
+    document.getElementById("result").textContent=
+      "نتیجه شما: "+score+" از "+quizQuestions.length+
+      " پاسخ درست ("+percent+" درصد)";
+    return;
+  }
+
+  showQuestion();
+}
+
+function closeQuiz(){
+  document.getElementById("quizArea").style.display="none";
+}
+
+async function initializeApp(){
+  await initializeCloudSync();
+  renderUnits();
+  selectUnit(1);
+  updateProgress();
+  renderPracticeList();
+}
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
